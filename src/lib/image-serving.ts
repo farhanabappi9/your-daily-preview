@@ -126,9 +126,11 @@ export function legacyOrigins(env = getWorkerEnv()): string[] {
     .filter((s) => s.startsWith("http"));
 }
 
+export const DEFAULT_LOVABLE_ORIGIN = "https://ahsanfashion.shop";
+
 export function lovableOrigin(env = getWorkerEnv()): string | undefined {
-  const raw = env.LOVABLE_ORIGIN as string | undefined;
-  return raw ? trimSlash(raw) : undefined;
+  const raw = (env.LOVABLE_ORIGIN as string | undefined)?.trim();
+  return raw ? trimSlash(raw) : DEFAULT_LOVABLE_ORIGIN;
 }
 
 function publicStorageUrl(origin: string, key: string) {
@@ -282,7 +284,15 @@ export async function resolveImage(key: string, options: ResolveOptions = {}): P
 
   /* 5. Lovable preview host, at the original untouched path. */
   const lovable = lovableOrigin(env);
-  if (lovable && pathname?.startsWith(LEGACY_ASSET_PREFIX)) {
+  let isSelfOrigin = false;
+  if (lovable && request) {
+    try {
+      isSelfOrigin = new URL(request.url).hostname === new URL(lovable).hostname;
+    } catch {
+      /* ignore invalid URL */
+    }
+  }
+  if (lovable && !isSelfOrigin && pathname?.startsWith(LEGACY_ASSET_PREFIX)) {
     const upstream = await fetchFrom(`${lovable}${pathname}`);
     if (upstream) {
       const contentType = upstream.headers.get("content-type") ?? guessContentType(key);

@@ -251,14 +251,18 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     try {
       const saved = localStorage.getItem(KEY) as Lang | null;
       if (saved === "en" || saved === "bn") setLangState(saved);
-    } catch {}
+    } catch {
+      // ignore unavailable localStorage
+    }
   }, []);
 
   const setLang = (l: Lang) => {
     setLangState(l);
     try {
       localStorage.setItem(KEY, l);
-    } catch {}
+    } catch {
+      // ignore unavailable localStorage
+    }
     if (typeof document !== "undefined") document.documentElement.lang = l;
   };
 

@@ -4,14 +4,15 @@
   "sideEffects": false,
   "type": "module",
   "scripts": {
-    "dev": "vite dev",
+    "dev": "vite dev --host 0.0.0.0 --port 3000",
     "build": "vite build",
     "build:dev": "vite build --mode development",
-    "preview": "vite preview",
+    "start": "HOST=0.0.0.0 PORT=3000 node .output/server/index.mjs",
+    "preview": "vite preview --host 0.0.0.0 --port 3000",
     "lint": "eslint .",
     "format": "prettier --write .",
     "deploy": "wrangler deploy",
-    "migrate:data": "bun run scripts/migrate-data.ts"
+    "migrate:data": "npx tsx scripts/migrate-data.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",

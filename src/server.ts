@@ -195,6 +195,19 @@ export default {
     try {
       const pathname = new URL(request.url).pathname;
 
+      // Dynamic sitemap.xml for search engines.
+      if ((request.method === "GET" || request.method === "HEAD") && pathname === "/sitemap.xml") {
+        const { generateSitemapXml } = await import("./routes/api/sitemap");
+        const xml = await generateSitemapXml();
+        return new Response(request.method === "HEAD" ? null : xml, {
+          status: 200,
+          headers: {
+            "content-type": "application/xml; charset=utf-8",
+            "cache-control": "public, max-age=3600",
+          },
+        });
+      }
+
       // Diagnostics. Handled here rather than as a file route so it keeps
       // working even when the router or the rest of the app is broken.
       if (request.method === "GET" && pathname === "/api/img-status") {

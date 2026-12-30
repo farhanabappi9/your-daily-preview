@@ -47,7 +47,7 @@ export const amIAdmin = createServerFn({ method: "GET" })
 
 /** Public: owner-account diagnostics for the login screen (owner email only). */
 export const getAccountStatusFn = createServerFn({ method: "POST" })
-  .inputValidator((d: { email: string }) => z.object({ email: z.string().email() }).parse(d))
+  .validator((d: { email: string }) => z.object({ email: z.string().email() }).parse(d))
   .handler(async ({ data }) => {
     const { publicServerClient, isSetupMissing } = await import("@/lib/admin-authorization.server");
     const { PRIMARY_ADMIN_EMAIL } = await import("@/lib/super-admin-sql");
@@ -88,7 +88,7 @@ export const repairPrimaryAdmin = createServerFn({ method: "POST" }).handler(asy
 
 /** Logs a failed email-link verification server-side and returns a readable report. */
 export const reportAuthLinkFailure = createServerFn({ method: "POST" })
-  .inputValidator(
+  .validator(
     (d: {
       url: string;
       error?: string;
@@ -164,7 +164,7 @@ export const listUsersAndRoles = createServerFn({ method: "GET" })
 
 export const setUserRole = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: { email: string; assignment: "super_admin" | "admin" | "staff" | "none" }) =>
+  .validator((d: { email: string; assignment: "super_admin" | "admin" | "staff" | "none" }) =>
     z
       .object({
         email: z.string().email(),
@@ -182,24 +182,151 @@ export const setUserRole = createServerFn({ method: "POST" })
     return result as { email: string; assignment: string };
   });
 
+const EXCLUDED_REVENUE_STATUSES = new Set(["cancelled", "returned"]);
+
+async function fetchAllRows<T = any>(
+  db: any,
+  table: string,
+  select: string,
+  orderBy: { column: string; ascending: boolean }[],
+  maxRows = 50000,
+): Promise<T[]> {
+  const PAGE = 1000;
+  const all: T[] = [];
+  for (let from = 0; from < maxRows; from += PAGE) {
+    let q = db.from(table).select(select);
+    for (const o of orderBy) q = q.order(o.column, { ascending: o.ascending });
+    const { data, error } = await q.range(from, from + PAGE - 1);
+    if (error) throw new Error(`[${table}] ${error.message}`);
+    const page = (data ?? []) as T[];
+    all.push(...page);
+    if (page.length < PAGE) break;
+  }
+  return all;
+}
+
 export const getDashboard = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
     const db = context.supabase as any;
-    const { data: orders } = await db
-      .from("orders")
-      .select("id, order_no, customer_name, phone, total, status, created_at")
-      .order("created_at", { ascending: false })
-      .limit(500);
-    const { data: products } = await db.from("products").select("id, name, stock, active, price");
-    const { data: items } = await db
-      .from("order_items")
-      .select("name, quantity, price")
-      .limit(2000);
+    const { dhakaDateKey } = await import("@/lib/bd-time");
+
+    // আগে এখানে `.limit(500)` ছিল — ৫০০ অর্ডারের পর নতুন অর্ডার এলে পুরনো অর্ডার বাদ পড়ে যেত
+    // আর ড্যাশবোর্ডের মোট ভ্যালু বাড়ত না। এখন পাতায় পাতায় সব অর্ডার ও আইটেম আনা হয়।
+    const [orders, products, items] = await Promise.all([
+      fetchAllRows(
+        db,
+        "orders",
+        "id, order_no, customer_name, phone, total, status, created_at",
+        [
+          { column: "created_at", ascending: false },
+          { column: "id", ascending: false },
+        ],
+      ),
+      fetchAllRows(db, "products", "id, name, stock, active, price", [
+        { column: "id", ascending: true },
+      ]),
+      fetchAllRows(db, "order_items", "order_id, name, quantity, price", [
+        { column: "id", ascending: true },
+      ]),
+    ]);
+
+    const todayKey = dhakaDateKey(new Date());
+    const validOrderIds = new Set<string>();
+    let totalOrderValue = 0;
+    let activeRevenue = 0;
+    let activeOrdersCount = 0;
+    let cancelledValue = 0;
+    let cancelledCount = 0;
+    let todayOrdersCount = 0;
+    let todayOrderValue = 0;
+    let todayActiveValue = 0;
+    let pendingCount = 0;
+
+    const statusMap = new Map<string, { count: number; value: number }>();
+    const dailyMap = new Map<
+      string,
+      { date: string; orders: number; totalValue: number; activeValue: number }
+    >();
+
+    for (const o of orders) {
+      const total = Number(o.total) || 0;
+      const isExcluded = EXCLUDED_REVENUE_STATUSES.has(o.status);
+      totalOrderValue += total;
+
+      if (isExcluded) {
+        cancelledCount += 1;
+        cancelledValue += total;
+      } else {
+        validOrderIds.add(o.id);
+        activeOrdersCount += 1;
+        activeRevenue += total;
+      }
+
+      if (o.status === "pending") pendingCount += 1;
+
+      const s = statusMap.get(o.status) ?? { count: 0, value: 0 };
+      s.count += 1;
+      s.value += total;
+      statusMap.set(o.status, s);
+
+      const dayKey = dhakaDateKey(o.created_at);
+      if (dayKey) {
+        const d = dailyMap.get(dayKey) ?? {
+          date: dayKey,
+          orders: 0,
+          totalValue: 0,
+          activeValue: 0,
+        };
+        d.orders += 1;
+        d.totalValue += total;
+        if (!isExcluded) d.activeValue += total;
+        dailyMap.set(dayKey, d);
+
+        if (dayKey === todayKey) {
+          todayOrdersCount += 1;
+          todayOrderValue += total;
+          if (!isExcluded) todayActiveValue += total;
+        }
+      }
+    }
+
+    const daily = [...dailyMap.values()].sort((a, b) => b.date.localeCompare(a.date));
+
+    const soldMap = new Map<string, { name: string; qty: number; total: number }>();
+    for (const it of items) {
+      if (it.order_id && !validOrderIds.has(it.order_id)) continue;
+      const qty = Number(it.quantity) || 0;
+      const price = Number(it.price) || 0;
+      const cur = soldMap.get(it.name) ?? { name: it.name, qty: 0, total: 0 };
+      cur.qty += qty;
+      cur.total += qty * price;
+      soldMap.set(it.name, cur);
+    }
+    const topSold = [...soldMap.values()].sort((a, b) => b.qty - a.qty).slice(0, 5);
+
     return {
-      orders: orders ?? [],
-      products: products ?? [],
-      items: items ?? [],
+      orders: orders.slice(0, 12),
+      products,
+      items: [],
+      summary: {
+        totalOrdersCount: orders.length,
+        totalOrderValue,
+        activeOrdersCount,
+        activeRevenue,
+        cancelledCount,
+        cancelledValue,
+        todayKey,
+        todayOrdersCount,
+        todayOrderValue,
+        todayActiveValue,
+        pendingCount,
+        avgOrderValue: orders.length ? totalOrderValue / orders.length : 0,
+      },
+      byStatus: Object.fromEntries(statusMap.entries()),
+      daily,
+      topSold,
+      syncedAt: new Date().toISOString(),
     };
   });
 
@@ -229,7 +356,7 @@ export const listOrders = createServerFn({ method: "GET" })
 
 export const getOrder = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: { id: string }) => z.object({ id: z.string().uuid() }).parse(d))
+  .validator((d: { id: string }) => z.object({ id: z.string().uuid() }).parse(d))
   .handler(async ({ data, context }) => {
     const db = context.supabase as any;
     const { data: order, error } = await db
@@ -248,7 +375,7 @@ export const getOrder = createServerFn({ method: "GET" })
 
 export const updateOrder = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator(
+  .validator(
     (d: {
       id: string;
       status?: string;
@@ -289,7 +416,7 @@ export const updateOrder = createServerFn({ method: "POST" })
 
 export const deleteOrder = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: { id: string }) => z.object({ id: z.string().uuid() }).parse(d))
+  .validator((d: { id: string }) => z.object({ id: z.string().uuid() }).parse(d))
   .handler(async ({ data, context }) => {
     const { error } = await (context.supabase as any).from("orders").delete().eq("id", data.id);
     if (error) throw new Error(error.message);
@@ -322,7 +449,7 @@ export const listAdminProducts = createServerFn({ method: "GET" })
  */
 export const checkMissingImages = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: { paths: (string | null | undefined)[] }) =>
+  .validator((d: { paths: (string | null | undefined)[] }) =>
     z.object({ paths: z.array(z.string().nullable().optional()) }).parse(d),
   )
   .handler(async ({ data }) => {
@@ -369,7 +496,7 @@ const productInput = z.object({
 
 export const saveProduct = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: z.input<typeof productInput>) => productInput.parse(d))
+  .validator((d: z.input<typeof productInput>) => productInput.parse(d))
   .handler(async ({ data, context }) => {
     const db = context.supabase as any;
     const row = { ...data, name_en: data.name_en || null, badge: data.badge || null };
@@ -386,7 +513,7 @@ export const saveProduct = createServerFn({ method: "POST" })
 
 export const deleteProduct = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: { id: string }) => z.object({ id: z.string().uuid() }).parse(d))
+  .validator((d: { id: string }) => z.object({ id: z.string().uuid() }).parse(d))
   .handler(async ({ data, context }) => {
     const { error } = await (context.supabase as any).from("products").delete().eq("id", data.id);
     if (error) throw new Error(error.message);
@@ -406,7 +533,7 @@ const categoryInput = z.object({
 
 export const saveCategory = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: z.input<typeof categoryInput>) => categoryInput.parse(d))
+  .validator((d: z.input<typeof categoryInput>) => categoryInput.parse(d))
   .handler(async ({ data, context }) => {
     const db = context.supabase as any;
     const row = { ...data, name_en: data.name_en || null };
@@ -423,7 +550,7 @@ export const saveCategory = createServerFn({ method: "POST" })
 
 export const deleteCategory = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: { id: string }) => z.object({ id: z.string().uuid() }).parse(d))
+  .validator((d: { id: string }) => z.object({ id: z.string().uuid() }).parse(d))
   .handler(async ({ data, context }) => {
     const { error } = await (context.supabase as any).from("categories").delete().eq("id", data.id);
     if (error) throw new Error(error.message);
@@ -452,7 +579,7 @@ const couponInput = z.object({
 
 export const saveCoupon = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: z.input<typeof couponInput>) => couponInput.parse(d))
+  .validator((d: z.input<typeof couponInput>) => couponInput.parse(d))
   .handler(async ({ data, context }) => {
     const db = context.supabase as any;
     const row = { ...data, code: data.code.toUpperCase(), expires_at: data.expires_at || null };
@@ -469,7 +596,7 @@ export const saveCoupon = createServerFn({ method: "POST" })
 
 export const deleteCoupon = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: { id: string }) => z.object({ id: z.string().uuid() }).parse(d))
+  .validator((d: { id: string }) => z.object({ id: z.string().uuid() }).parse(d))
   .handler(async ({ data, context }) => {
     const { error } = await (context.supabase as any).from("coupons").delete().eq("id", data.id);
     if (error) throw new Error(error.message);
@@ -498,7 +625,7 @@ const bannerInput = z.object({
 
 export const saveBanner = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: z.input<typeof bannerInput>) => bannerInput.parse(d))
+  .validator((d: z.input<typeof bannerInput>) => bannerInput.parse(d))
   .handler(async ({ data, context }) => {
     const db = context.supabase as any;
     const row = { ...data };
@@ -515,7 +642,7 @@ export const saveBanner = createServerFn({ method: "POST" })
 
 export const deleteBanner = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: { id: string }) => z.object({ id: z.string().uuid() }).parse(d))
+  .validator((d: { id: string }) => z.object({ id: z.string().uuid() }).parse(d))
   .handler(async ({ data, context }) => {
     const { error } = await (context.supabase as any).from("banners").delete().eq("id", data.id);
     if (error) throw new Error(error.message);
@@ -539,7 +666,7 @@ export const TRACKING_SETTING_KEYS = [
 
 export const saveSettings = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: { value: Record<string, unknown>; scope?: "tracking" }) =>
+  .validator((d: { value: Record<string, unknown>; scope?: "tracking" }) =>
     z
       .object({
         value: z.record(z.string(), z.any()),

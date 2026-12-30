@@ -8,6 +8,7 @@ export const Route = createFileRoute("/login")({
     meta: [
       { title: "Login — Ahsan Fashion" },
       { name: "description", content: "Login to your Ahsan Fashion account." },
+      { name: "robots", content: "noindex, nofollow" },
     ],
   }),
   component: Login,

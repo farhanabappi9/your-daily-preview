@@ -64,7 +64,7 @@ export const listAdminCategories = createServerFn({ method: "GET" })
 
 export const saveAdminCategory = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: z.input<typeof categoryInput>) => {
+  .validator((d: z.input<typeof categoryInput>) => {
     const parsed = categoryInput.safeParse(d);
     if (!parsed.success) throw new Error(parsed.error.issues[0]?.message ?? "তথ্য সঠিক নয়");
     return parsed.data;
@@ -101,7 +101,7 @@ export const saveAdminCategory = createServerFn({ method: "POST" })
 /** একটি বা একাধিক ক্যাটাগরি ডিলিট। প্রোডাক্টগুলো মুছে যায় না — শুধু "ক্যাটাগরিবিহীন" হয়ে যায়। */
 export const deleteAdminCategories = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: { ids: string[] }) =>
+  .validator((d: { ids: string[] }) =>
     z.object({ ids: z.array(z.string().uuid()).min(1).max(100) }).parse(d),
   )
   .handler(async ({ data, context }) => {

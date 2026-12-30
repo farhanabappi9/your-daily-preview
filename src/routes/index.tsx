@@ -11,21 +11,28 @@ import { SmartImage } from "@/components/SmartImage";
 import coverAsset from "@/assets/af-cover.jpeg.asset.json";
 import { sortProducts, sortOptions, type SortKey } from "@/lib/sort";
 import { useMemo, useState } from "react";
+import { buildSeoHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Ahsan Fashion — Premium Fashion Store" },
-      {
-        name: "description",
-        content:
-          "Featured categories, latest arrivals and deals on three piece, saree, couple sets and more.",
-      },
-      { property: "og:title", content: "Ahsan Fashion — Premium Fashion Store" },
-      { property: "og:description", content: "Shop premium fashion at Ahsan Fashion." },
-    ],
-    links: [{ rel: "preload", as: "image", href: coverAsset.url, fetchPriority: "high" }],
-  }),
+  head: () => {
+    const seo = buildSeoHead({
+      title: "Ahsan Fashion — প্রিমিয়াম পাঞ্জাবি, শাড়ি ও কাপল সেট",
+      description:
+        "প্রিমিয়াম পাঞ্জাবি, শাড়ি, কাপল সেট, শার্ট গিফট কম্বো ও লেডিস কালেকশন কিনুন Ahsan Fashion-এ। সারাদেশে ক্যাশ অন ডেলিভারি ও ৭ দিনের রিটার্ন সুবিধা।",
+      path: "/",
+      image: coverAsset.url,
+      imageAlt: "Ahsan Fashion — premium panjabi, saree, couple set collection",
+      keywords:
+        "Ahsan Fashion, পাঞ্জাবি, শাড়ি, কাপল সেট, শার্ট গিফট কম্বো, লেডিস কালেকশন, Bangladesh online fashion",
+    });
+    return {
+      ...seo,
+      links: [
+        ...seo.links,
+        { rel: "preload", as: "image", href: coverAsset.url, fetchPriority: "high" },
+      ],
+    };
+  },
   component: Index,
 });
 

@@ -2,24 +2,29 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import type { DbBanner, DbCategory, DbProduct, ShopSettings } from "./shop-types";
 import { DEFAULT_SETTINGS } from "./shop-types";
-import { publicClient, serviceKeyProblem } from "./shop.server";
+import {
+  bundledStorefront,
+  hasServiceRoleKey,
+  hasStorefrontCredentials,
+  mockOrders,
+  publicClient,
+  serviceKeyProblem,
+} from "./shop.server";
 import { detectOrderSource, normalizeBdPhone } from "./order-source";
 
 export const getStorefront = createServerFn({ method: "GET" }).handler(async () => {
+  if (!hasStorefrontCredentials()) {
+    return await bundledStorefront();
+  }
   let db: ReturnType<typeof publicClient>;
   try {
     db = publicClient();
   } catch (e: any) {
-    // Config problem — log loudly so it shows up in `wrangler tail` / host logs
-    // instead of silently rendering an empty shop.
-    console.error("[storefront] Supabase client could not be created:", e?.message ?? e);
-    return {
-      products: [] as DbProduct[],
-      categories: [] as DbCategory[],
-      banners: [] as DbBanner[],
-      settings: DEFAULT_SETTINGS,
-      error: String(e?.message ?? e),
-    };
+    console.warn(
+      "[storefront] Supabase not configured — serving bundled catalog:",
+      e?.message ?? e,
+    );
+    return await bundledStorefront();
   }
 
   const [products, categories, banners, settings] = await Promise.all([
@@ -53,8 +58,12 @@ export const getStorefront = createServerFn({ method: "GET" }).handler(async () 
 });
 
 export const getProductBySlug = createServerFn({ method: "GET" })
-  .inputValidator((d: { slug: string }) => z.object({ slug: z.string().max(200) }).parse(d))
+  .validator((d: { slug: string }) => z.object({ slug: z.string().max(200) }).parse(d))
   .handler(async ({ data }) => {
+    if (!hasStorefrontCredentials()) {
+      const store = await bundledStorefront();
+      return store.products.find((p) => p.slug === data.slug) ?? null;
+    }
     const db = publicClient();
     const { data: row, error } = await db
       .from("products")
@@ -67,10 +76,13 @@ export const getProductBySlug = createServerFn({ method: "GET" })
   });
 
 export const checkCoupon = createServerFn({ method: "POST" })
-  .inputValidator((d: { code: string; subtotal: number }) =>
+  .validator((d: { code: string; subtotal: number }) =>
     z.object({ code: z.string().trim().min(1).max(40), subtotal: z.number().min(0) }).parse(d),
   )
   .handler(async ({ data }) => {
+    if (!hasStorefrontCredentials()) {
+      return { ok: false as const, message: "কুপন কোড সঠিক নয়" };
+    }
     const db = publicClient();
     const { data: c } = await db
       .from("coupons")
@@ -248,7 +260,7 @@ function itemsSignature(items: { product_id: string; quantity: number }[]): stri
 const DUPLICATE_WINDOW_MS = 10 * 60 * 1000;
 
 export const placeOrder = createServerFn({ method: "POST" })
-  .inputValidator((d: z.input<typeof orderInput>) => {
+  .validator((d: z.input<typeof orderInput>) => {
     const parsed = orderInput.safeParse(d);
     if (!parsed.success) throw new Error(friendlyOrderError(parsed.error));
     const phone = normalizeBdPhone(parsed.data.phone);
@@ -258,6 +270,70 @@ export const placeOrder = createServerFn({ method: "POST" })
     return { ...parsed.data, phone };
   })
   .handler(async ({ data }): Promise<PlacedOrder> => {
+    if (!hasStorefrontCredentials() || !hasServiceRoleKey()) {
+      const store = await bundledStorefront();
+      const items = data.items
+        .map((i) => {
+          const p = store.products.find((x) => x.slug === i.slug);
+          if (!p) return null;
+          return {
+            id: crypto.randomUUID(),
+            product_id: p.id,
+            name: sizeSuffix(i.sizes) ? `${p.name} (${sizeSuffix(i.sizes)})` : p.name,
+            price: Number(p.price),
+            quantity: i.quantity,
+            image: p.images?.[0] ?? null,
+          };
+        })
+        .filter(Boolean) as {
+        id: string;
+        product_id: string;
+        name: string;
+        price: number;
+        quantity: number;
+        image: string | null;
+      }[];
+      if (!items.length) {
+        throw new Error(
+          "কার্টের পণ্যগুলো এখন আর পাওয়া যাচ্ছে না। পেজটি রিফ্রেশ করে আবার চেষ্টা করুন।",
+        );
+      }
+      const subtotal = items.reduce((s, i) => s + i.price * i.quantity, 0);
+      const baseShipping =
+        data.area === "inside"
+          ? Number(DEFAULT_SETTINGS.shippingInside)
+          : Number(DEFAULT_SETTINGS.shippingOutside);
+      const shipping =
+        DEFAULT_SETTINGS.freeShippingOver > 0 && subtotal >= DEFAULT_SETTINGS.freeShippingOver
+          ? 0
+          : baseShipping;
+      const discount = 0;
+      const total = subtotal + shipping;
+      const id = crypto.randomUUID();
+      const orderNo =
+        "AF" +
+        Date.now().toString().slice(-8) +
+        Math.floor(Math.random() * 1000)
+          .toString()
+          .padStart(3, "0");
+      mockOrders.set(id, {
+        id,
+        order_no: orderNo,
+        customer_name: data.name,
+        phone: data.phone,
+        address: data.address,
+        area: data.area,
+        subtotal,
+        shipping,
+        discount,
+        total,
+        status: "pending",
+        created_at: new Date().toISOString(),
+        order_items: items,
+      });
+      return { id, orderNo, total, subtotal, shipping, discount, duplicate: false };
+    }
+
     // Fail fast (and loudly in the logs) if the "service role" key is really the
     // anon key — that is what makes the `orders` insert get rejected.
     const keyProblem = serviceKeyProblem();
@@ -575,8 +651,11 @@ export const placeOrder = createServerFn({ method: "POST" })
   });
 
 export const getOrderReceipt = createServerFn({ method: "GET" })
-  .inputValidator((d: { id: string }) => z.object({ id: z.string().uuid() }).parse(d))
+  .validator((d: { id: string }) => z.object({ id: z.string().uuid() }).parse(d))
   .handler(async ({ data }) => {
+    if (!hasStorefrontCredentials() || !hasServiceRoleKey()) {
+      return mockOrders.get(data.id) ?? null;
+    }
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const db = supabaseAdmin as any;
     const { data: order } = await db

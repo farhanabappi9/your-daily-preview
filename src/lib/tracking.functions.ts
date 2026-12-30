@@ -56,7 +56,7 @@ export const getTrackingSecretStatus = createServerFn({ method: "GET" })
  */
 export const saveTrackingSecrets = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: Partial<Record<SecretKey, string>>) =>
+  .validator((d: Partial<Record<SecretKey, string>>) =>
     z
       .object({
         metaCapiToken: z.string().trim().max(600).optional(),

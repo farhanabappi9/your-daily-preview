@@ -10,6 +10,8 @@ import { sortProducts, sortOptions, type SortKey } from "@/lib/sort";
 import { useI18n } from "@/lib/i18n";
 import { useMemo, useState } from "react";
 import { Search, X } from "lucide-react";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbJsonLd, buildSeoHead, collectionPageJsonLd } from "@/lib/seo";
 
 export const Route = createFileRoute("/category/$slug")({
   loader: async ({ params }) => {
@@ -23,27 +25,21 @@ export const Route = createFileRoute("/category/$slug")({
   },
   head: ({ params, loaderData }) => {
     const cat = loaderData?.cat ?? null;
-    const title = cat ? `${cat.nameEn} (${cat.name}) — Ahsan Fashion` : "Category — Ahsan Fashion";
-    const desc = cat?.descriptionEn || `Browse products in ${params?.slug} at Ahsan Fashion.`;
-    const image = cat && !cat.image.startsWith("data:") ? cat.image : undefined;
-    return {
-      meta: [
-        { title },
-        { name: "description", content: desc },
-        { property: "og:title", content: title },
-        { property: "og:description", content: desc },
-        { property: "og:type", content: "website" },
-        { property: "og:url", content: `/category/${params?.slug}` },
-        { name: "twitter:card", content: "summary_large_image" },
-        ...(image
-          ? [
-              { property: "og:image", content: image },
-              { name: "twitter:image", content: image },
-            ]
-          : []),
-      ],
-      links: [{ rel: "canonical", href: `/category/${params?.slug}` }],
-    };
+    const title = cat
+      ? `${cat.name} (${cat.nameEn}) — Ahsan Fashion`
+      : "ক্যাটাগরি — Ahsan Fashion";
+    const desc =
+      cat?.description ||
+      cat?.descriptionEn ||
+      `Ahsan Fashion-এর সেরা ${cat?.name ?? params.slug} কালেকশন দেখুন। সারাদেশে ক্যাশ অন ডেলিভারি ও ৭ দিনের রিটার্ন সুবিধা।`;
+    return buildSeoHead({
+      title,
+      description: desc,
+      path: `/category/${params.slug}`,
+      image: cat && !cat.image.startsWith("data:") ? cat.image : undefined,
+      imageAlt: cat ? `${cat.name} — Ahsan Fashion` : "Ahsan Fashion Category",
+      keywords: cat ? `${cat.name}, ${cat.nameEn}, Ahsan Fashion, Bangladesh` : undefined,
+    });
   },
   component: Category,
   notFoundComponent: () => (
@@ -60,12 +56,13 @@ export const Route = createFileRoute("/category/$slug")({
 
 function Category() {
   const { slug } = Route.useParams();
+  const loaderData = Route.useLoaderData();
   const { products, categories, loading } = useProducts();
   const { lang } = useI18n();
   const cat = useMemo(() => {
     const row = categories.find((c) => c.slug === slug);
-    return row ? toCategoryView(row) : null;
-  }, [categories, slug]);
+    return row ? toCategoryView(row) : (loaderData?.cat ?? null);
+  }, [categories, slug, loaderData?.cat]);
   const all = useMemo(() => products.filter((p) => p.categorySlug === slug), [products, slug]);
 
   const [q, setQ] = useState("");
@@ -108,6 +105,21 @@ function Category() {
 
   return (
     <div className="min-h-screen bg-background">
+      <JsonLd
+        data={[
+          collectionPageJsonLd({
+            name: `${cat.name} (${cat.nameEn})`,
+            description: cat.description || cat.descriptionEn || cat.name,
+            path: `/category/${cat.slug}`,
+            numberOfItems: all.length,
+          }),
+          breadcrumbJsonLd([
+            { name: "হোম", path: "/" },
+            { name: "শপ", path: "/shop" },
+            { name: cat.name, path: `/category/${cat.slug}` },
+          ]),
+        ]}
+      />
       <Header />
       <main className="mx-auto max-w-7xl px-3 py-5 sm:px-4 sm:py-8">
         <section className="mb-6 overflow-hidden rounded-2xl border shadow-elegant sm:mb-8 sm:rounded-3xl">

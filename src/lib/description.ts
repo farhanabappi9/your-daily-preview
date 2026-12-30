@@ -19,7 +19,7 @@ const MARKER_RE = /^((?:\p{Extended_Pictographic}\uFE0F?)|[•*]|-\s)\s*/u;
 const HIGHLIGHT_MARKERS = new Set(["💰", "📦", "🎁", "🚚", "🔥", "💥", "🕒", "📞", "⏰", "⚡"]);
 
 function splitLabel(text: string) {
-  const m = text.match(/^([^:：ঃ]{2,28})[:：ঃ]\s*(.+)$/u);
+  const m = text.match(/^((?:(?!:|：|ঃ).){2,28})(?::|：|ঃ)\s*(.+)$/u);
   if (m) return { label: m[1].trim(), text: m[2].trim() };
   return { text };
 }

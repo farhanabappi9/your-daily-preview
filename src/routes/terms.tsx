@@ -2,16 +2,18 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { useI18n } from "@/lib/i18n";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbJsonLd, buildSeoHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/terms")({
-  head: () => ({
-    meta: [
-      { title: "Terms & Conditions — Ahsan Fashion" },
-      { name: "description", content: "The terms and conditions of using Ahsan Fashion." },
-      { property: "og:title", content: "Terms & Conditions — Ahsan Fashion" },
-      { property: "og:description", content: "Read Ahsan Fashion terms of use." },
-    ],
-  }),
+  head: () =>
+    buildSeoHead({
+      title: "শর্তাবলি (Terms & Conditions) — Ahsan Fashion",
+      description:
+        "Ahsan Fashion থেকে অর্ডার, মূল্য, ক্যাশ অন ডেলিভারি ও ব্যবহারের শর্তাবলি সম্পর্কে জানুন।",
+      path: "/terms",
+      keywords: "Ahsan Fashion terms and conditions, শর্তাবলি",
+    }),
   component: Terms,
 });
 
@@ -19,6 +21,12 @@ function Terms() {
   const { lang, t } = useI18n();
   return (
     <div className="min-h-screen bg-background">
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "হোম", path: "/" },
+          { name: "শর্তাবলি", path: "/terms" },
+        ])}
+      />
       <Header />
       <main className="mx-auto max-w-4xl px-4 py-12 animate-fade-in-up">
         <h1 className="mb-6 font-display text-4xl font-bold">{t("policy.terms")}</h1>

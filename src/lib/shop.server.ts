@@ -127,3 +127,61 @@ export function serviceKeyProblem(): string | null {
   }
   return null;
 }
+
+export function hasServiceRoleKey(): boolean {
+  return Boolean(process.env.SUPABASE_SERVICE_ROLE_KEY);
+}
+
+/**
+ * Fallback catalog built from the repository's existing bundled data in
+ * src/lib/products.ts — used ONLY when Supabase env vars are not configured
+ * (e.g., initial import preview before connecting a database).
+ */
+export async function bundledStorefront() {
+  const { categories, products } = await import("./products");
+  const { DEFAULT_SETTINGS } = await import("./shop-types");
+  type DbCat = import("./shop-types").DbCategory;
+  type DbProd = import("./shop-types").DbProduct;
+  type DbBan = import("./shop-types").DbBanner;
+
+  const dbCategories: DbCat[] = categories.map((c, idx) => ({
+    id: `bundled-cat-${idx + 1}`,
+    slug: c.slug,
+    name: c.name,
+    name_en: c.nameEn ?? null,
+    image: c.image ?? null,
+    description: c.description ?? null,
+    description_en: c.descriptionEn ?? null,
+    sort_order: idx,
+    active: true,
+  }));
+
+  const dbProducts: DbProd[] = products.map((p, idx) => ({
+    id: p.id,
+    slug: p.slug,
+    name: p.name,
+    name_en: null,
+    price: p.price,
+    old_price: p.oldPrice,
+    stock: p.stock,
+    category_slug: p.categorySlug,
+    images: p.images?.length ? p.images : p.image ? [p.image] : [],
+    description: p.description,
+    badge: null,
+    active: true,
+    featured: idx < 12,
+    sort_order: idx,
+  }));
+
+  return {
+    products: dbProducts,
+    categories: dbCategories,
+    banners: [] as DbBan[],
+    settings: DEFAULT_SETTINGS,
+    error: null as string | null,
+  };
+}
+
+/** In-memory order store used only when Supabase credentials are absent. */
+export const mockOrders = new Map<string, any>();
+

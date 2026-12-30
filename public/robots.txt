@@ -1,8 +1,24 @@
 User-agent: Googlebot
 Allow: /
+Disallow: /admin
+Disallow: /cart
+Disallow: /checkout
+Disallow: /thank-you
+Disallow: /invoice/
+Disallow: /auth/
+Disallow: /login
+Disallow: /api/
 
 User-agent: Bingbot
 Allow: /
+Disallow: /admin
+Disallow: /cart
+Disallow: /checkout
+Disallow: /thank-you
+Disallow: /invoice/
+Disallow: /auth/
+Disallow: /login
+Disallow: /api/
 
 User-agent: Twitterbot
 Allow: /
@@ -12,3 +28,13 @@ Allow: /
 
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /cart
+Disallow: /checkout
+Disallow: /thank-you
+Disallow: /invoice/
+Disallow: /auth/
+Disallow: /login
+Disallow: /api/
+
+Sitemap: https://ahsanfashion.shop/sitemap.xml

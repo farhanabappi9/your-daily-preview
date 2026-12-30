@@ -82,8 +82,8 @@ export function initTikTokPixel(pixelId?: string | null): void {
         "grantConsent",
       ];
       ttqObj.setAndDefer = function (obj: any, method: string) {
-        obj[method] = function () {
-          obj.push([method].concat(Array.prototype.slice.call(arguments, 0)));
+        obj[method] = function (...args: unknown[]) {
+          obj.push([method, ...args]);
         };
       };
       for (let i = 0; i < ttqObj.methods.length; i++) {

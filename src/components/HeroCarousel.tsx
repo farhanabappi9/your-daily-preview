@@ -29,19 +29,24 @@ export function HeroCarousel() {
         fetchPriority="high"
         className="block h-auto w-full object-contain"
       />
-      <div className="flex flex-col gap-2.5 bg-gradient-hero px-3 py-3.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-start sm:gap-3 sm:px-8 sm:py-4">
-        <Link
-          to="/shop"
-          className="flex min-h-11 items-center justify-center rounded-full bg-gradient-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-elegant transition hover:brightness-110 sm:min-h-0"
-        >
-          {t("home.hero.shop")}
-        </Link>
-        <Link
-          to="/shop"
-          className="flex min-h-11 items-center justify-center rounded-full border border-white/40 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/20 sm:min-h-0"
-        >
-          {t("home.hero.explore")}
-        </Link>
+      <div className="flex flex-col gap-3 bg-gradient-hero px-3 py-3.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-4 sm:px-8 sm:py-4">
+        <h1 className="font-display text-lg font-bold tracking-tight text-white drop-shadow sm:text-xl md:text-2xl">
+          Ahsan Fashion — প্রিমিয়াম পাঞ্জাবি, শাড়ি ও কাপল সেট
+        </h1>
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
+          <Link
+            to="/shop"
+            className="flex min-h-11 items-center justify-center rounded-full bg-gradient-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-elegant transition hover:brightness-110 sm:min-h-0"
+          >
+            {t("home.hero.shop")}
+          </Link>
+          <Link
+            to="/shop"
+            className="flex min-h-11 items-center justify-center rounded-full border border-white/40 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/20 sm:min-h-0"
+          >
+            {t("home.hero.explore")}
+          </Link>
+        </div>
       </div>
     </div>
   );

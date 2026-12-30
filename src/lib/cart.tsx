@@ -42,12 +42,19 @@ export function CartProvider({ children }: { children: ReactNode }) {
             .map((i) => ({ ...i, key: i.key ?? itemKey(i.product, i.sizes) })),
         );
       }
-    } catch {}
+    } catch {
+      // ignore invalid or unavailable localStorage
+    }
     setHydrated(true);
   }, []);
 
   useEffect(() => {
-    if (hydrated) localStorage.setItem(KEY, JSON.stringify(items));
+    if (!hydrated) return;
+    try {
+      localStorage.setItem(KEY, JSON.stringify(items));
+    } catch {
+      // ignore quota or private-mode errors
+    }
   }, [items, hydrated]);
 
   const add: CartCtx["add"] = (p, qty = 1, sizes) => {

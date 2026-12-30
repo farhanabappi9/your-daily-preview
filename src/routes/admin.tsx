@@ -1,7 +1,7 @@
 import { createFileRoute, Link, Outlet, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { supabase } from "@/integrations/supabase/client";
+import { isSupabaseConfigured, supabase } from "@/integrations/supabase/client";
 import { amIAdmin, getAccountStatusFn, repairPrimaryAdmin } from "@/lib/admin.functions";
 import logoAsset from "@/assets/af-logo.jpeg.asset.json";
 import { PRIMARY_ADMIN_EMAIL, SUPER_ADMIN_SETUP_SQL } from "@/lib/super-admin-sql";
@@ -63,12 +63,25 @@ function AdminLayout() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => {
-      setSession(data.session);
+    if (!isSupabaseConfigured()) {
       setReady(true);
-    });
-    const { data: sub } = supabase.auth.onAuthStateChange((_e, s) => setSession(s));
-    return () => sub.subscription.unsubscribe();
+      return;
+    }
+    let unsub: (() => void) | undefined;
+    try {
+      supabase.auth
+        .getSession()
+        .then(({ data }) => {
+          setSession(data.session);
+          setReady(true);
+        })
+        .catch(() => setReady(true));
+      const { data: sub } = supabase.auth.onAuthStateChange((_e, s) => setSession(s));
+      unsub = () => sub.subscription.unsubscribe();
+    } catch {
+      setReady(true);
+    }
+    return () => unsub?.();
   }, []);
 
   const roleQuery = useQuery({
@@ -235,6 +248,10 @@ function AdminLogin() {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!isSupabaseConfigured()) {
+      setMsg("Supabase is not configured. Add VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY to enable admin login.");
+      return;
+    }
     setBusy(true);
     setMsg("");
     try {
@@ -256,6 +273,10 @@ function AdminLogin() {
   };
 
   const sendMagicLink = async () => {
+    if (!isSupabaseConfigured()) {
+      setMsg("Supabase is not configured. Add VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY to enable admin login.");
+      return;
+    }
     setBusy(true);
     setMsg("");
     const { error } = await supabase.auth.signInWithOtp({

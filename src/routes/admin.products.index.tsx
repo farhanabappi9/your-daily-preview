@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { checkMissingImages, deleteProduct, listAdminProducts, saveProduct } from "@/lib/admin.functions";
 import { formatBDT } from "@/lib/products";
 import { ImageOff, Plus, Trash2 } from "lucide-react";
@@ -25,8 +25,11 @@ function ProductsPage() {
     staleTime: 5 * 60 * 1000,
   });
   const missingPaths = useMemo(() => new Set(missingCheck?.missing ?? []), [missingCheck]);
-  const isMissing = (p: any) => !p.images?.[0] || missingPaths.has(p.images[0]);
-  const missingCount = useMemo(() => allRows.filter(isMissing).length, [allRows, missingPaths]);
+  const isMissing = useCallback(
+    (p: any) => !p.images?.[0] || missingPaths.has(p.images[0]),
+    [missingPaths],
+  );
+  const missingCount = useMemo(() => allRows.filter(isMissing).length, [allRows, isMissing]);
 
   const rows = useMemo(() => {
     const t = q.trim().toLowerCase();
@@ -35,7 +38,7 @@ function ProductsPage() {
       : allRows;
     if (onlyMissing) out = out.filter(isMissing);
     return out;
-  }, [allRows, q, onlyMissing, missingPaths]);
+  }, [allRows, q, onlyMissing, isMissing]);
 
   const toggle = async (p: any, patch: any) => {
     await saveProduct({

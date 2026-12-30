@@ -33,6 +33,16 @@ import {
   ttViewContent,
 } from "../lib/tiktok-pixel";
 import { getStorefront } from "../lib/shop.functions";
+import { JsonLd } from "../components/JsonLd";
+import {
+  absoluteUrl,
+  DEFAULT_OG_IMAGE,
+  DEFAULT_SITE_URL,
+  organizationJsonLd,
+  SITE_LOGO,
+  SITE_NAME,
+  websiteJsonLd,
+} from "../lib/seo";
 
 function NotFoundComponent() {
   return (
@@ -56,7 +66,7 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error, reset }: { error: unknown; reset: () => void }) {
   console.error(error);
   const router = useRouter();
   useEffect(() => {
@@ -99,19 +109,40 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Ahsan Fashion — Premium Fashion Store" },
+      { name: "theme-color", content: "#0d4a3a" },
+      { title: "Ahsan Fashion — প্রিমিয়াম পাঞ্জাবি, শাড়ি ও কাপল সেট" },
       {
         name: "description",
-        content: "Shop premium three piece, saree, couple sets and more at Ahsan Fashion.",
+        content:
+          "প্রিমিয়াম পাঞ্জাবি, শাড়ি, কাপল সেট, শার্ট গিফট কম্বো ও লেডিস কালেকশন কিনুন Ahsan Fashion থেকে। সারাদেশে ক্যাশ অন ডেলিভারি ও ৭ দিনের রিটার্ন।",
       },
-      { name: "author", content: "Ahsan Fashion" },
-      { property: "og:title", content: "Ahsan Fashion — Premium Fashion Store" },
+      {
+        name: "keywords",
+        content:
+          "Ahsan Fashion, পাঞ্জাবি, শাড়ি, কাপল সেট, শার্ট গিফট কম্বো, লেডিস কালেকশন, থ্রি পিস, online fashion shop Bangladesh, panjabi BD, saree BD",
+      },
+      { name: "author", content: SITE_NAME },
+      { property: "og:site_name", content: SITE_NAME },
+      { property: "og:locale", content: "bn_BD" },
+      { property: "og:locale:alternate", content: "en_US" },
+      { property: "og:title", content: "Ahsan Fashion — প্রিমিয়াম পাঞ্জাবি, শাড়ি ও কাপল সেট" },
       {
         property: "og:description",
-        content: "Shop premium three piece, saree, couple sets and more at Ahsan Fashion.",
+        content:
+          "প্রিমিয়াম পাঞ্জাবি, শাড়ি, কাপল সেট, শার্ট গিফট কম্বো ও লেডিস কালেকশন। সারাদেশে ক্যাশ অন ডেলিভারি ও ৭ দিনের রিটার্ন গ্যারান্টি।",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: DEFAULT_SITE_URL },
+      { property: "og:image", content: absoluteUrl(DEFAULT_OG_IMAGE) },
+      { property: "og:image:alt", content: "Ahsan Fashion — Premium Fashion Store Bangladesh" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Ahsan Fashion — প্রিমিয়াম পাঞ্জাবি, শাড়ি ও কাপল সেট" },
+      {
+        name: "twitter:description",
+        content:
+          "প্রিমিয়াম পাঞ্জাবি, শাড়ি, কাপল সেট ও গিফট কম্বো। সারাদেশে দ্রুত হোম ডেলিভারি।",
+      },
+      { name: "twitter:image", content: absoluteUrl(DEFAULT_OG_IMAGE) },
     ],
     links: [
       {
@@ -119,6 +150,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "icon", href: "/favicon.jpg", type: "image/jpeg" },
+      { rel: "apple-touch-icon", href: absoluteUrl(SITE_LOGO) },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
@@ -135,7 +167,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="bn">
       <head>
         <HeadContent />
       </head>
@@ -264,6 +296,7 @@ function RootComponent() {
       <ProductsProvider>
         <CartProvider>
           <I18nProvider>
+            <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
             <Outlet />
             <ThemeCustomizer />
             <PixelRouteTracker />

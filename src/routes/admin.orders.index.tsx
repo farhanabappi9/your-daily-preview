@@ -17,6 +17,8 @@ import {
   paymentLabel,
   STATUSES,
 } from "@/lib/order-display";
+import { dhakaDateKey, dhakaDateKeyOffset, dhakaDayStartMs, formatDhakaDateTime } from "@/lib/bd-time";
+import { useOrdersRealtime } from "@/lib/use-orders-realtime";
 
 export const Route = createFileRoute("/admin/orders/")({ component: OrdersPage });
 
@@ -33,10 +35,7 @@ const DATE_RANGES: { key: string; label: string; days: number | null }[] = [
 
 function rangeStart(days: number | null): number {
   if (days === null) return 0;
-  const d = new Date();
-  d.setHours(0, 0, 0, 0);
-  d.setDate(d.getDate() - days);
-  return d.getTime();
+  return dhakaDayStartMs(dhakaDateKeyOffset(-days));
 }
 
 /** Excel-এ বাংলা ঠিকমতো দেখাতে BOM সহ CSV। */
@@ -137,8 +136,16 @@ function OrderItemThumbs({ items }: { items: any[] }) {
 }
 
 function OrdersPage() {
+  useOrdersRealtime();
   const qc = useQueryClient();
-  const { data, isLoading } = useQuery({ queryKey: ["admin-orders"], queryFn: () => listOrders() });
+  const { data, isLoading, isError, error, refetch } = useQuery({
+    queryKey: ["admin-orders"],
+    queryFn: () => listOrders(),
+    staleTime: 0,
+    refetchOnMount: "always",
+    refetchOnWindowFocus: true,
+    refetchInterval: 15_000,
+  });
   const [q, setQ] = useState("");
   const [status, setStatus] = useState("all");
   const [source, setSource] = useState<SourceFilter>("all");
@@ -221,6 +228,7 @@ function OrdersPage() {
       );
       setSelected(new Set());
       await qc.invalidateQueries({ queryKey: ["admin-orders"] });
+      await qc.invalidateQueries({ queryKey: ["admin-dashboard"] });
     } catch (e: any) {
       setBulkMsg(String(e?.message ?? e));
     } finally {
@@ -228,9 +236,54 @@ function OrdersPage() {
     }
   };
 
+  const totals = useMemo(() => {
+    const all = (data ?? []) as any[];
+    let allValue = 0;
+    let activeValue = 0;
+    for (const o of all) {
+      const v = Number(o.total) || 0;
+      allValue += v;
+      if (o.status !== "cancelled" && o.status !== "returned") activeValue += v;
+    }
+    const filteredValue = rows.reduce((s, o) => s + (Number(o.total) || 0), 0);
+    return { allCount: all.length, allValue, activeValue, filteredValue };
+  }, [data, rows]);
+
   return (
     <div className="space-y-4">
-      <h1 className="text-xl font-bold sm:text-2xl">Orders</h1>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h1 className="text-xl font-bold sm:text-2xl">Orders</h1>
+        <div className="flex flex-wrap items-center gap-3 rounded-md border bg-card px-3 py-1.5 text-xs">
+          <span>
+            সব অর্ডার ({totals.allCount}): <b>{formatBDT(totals.allValue)}</b>
+          </span>
+          <span className="text-muted-foreground">|</span>
+          <span>
+            সক্রিয়: <b>{formatBDT(totals.activeValue)}</b>
+          </span>
+          {rows.length !== totals.allCount && (
+            <>
+              <span className="text-muted-foreground">|</span>
+              <span className="text-primary">
+                ফিল্টারকৃত ({rows.length}): <b>{formatBDT(totals.filteredValue)}</b>
+              </span>
+            </>
+          )}
+        </div>
+      </div>
+
+      {isError && (
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-destructive/40 bg-destructive/10 p-3 text-xs text-destructive">
+          <span>অর্ডার লোড করা যায়নি: {error instanceof Error ? error.message : String(error)}</span>
+          <button
+            type="button"
+            onClick={() => void refetch()}
+            className="rounded border border-destructive/40 bg-background px-2.5 py-1 font-medium text-foreground"
+          >
+            আবার চেষ্টা করুন
+          </button>
+        </div>
+      )}
 
       <div className="flex flex-wrap gap-2">
         <input
@@ -332,7 +385,7 @@ function OrdersPage() {
           onClick={() =>
             downloadCsv(
               rows,
-              `orders-${source}-${range}-${new Date().toISOString().slice(0, 10)}.csv`,
+              `orders-${source}-${range}-${dhakaDateKey(new Date())}.csv`,
             )
           }
           disabled={rows.length === 0}
@@ -436,7 +489,7 @@ function OrdersPage() {
                   </span>
                 </td>
                 <td className="hidden whitespace-nowrap p-3 text-xs text-muted-foreground md:table-cell">
-                  {new Date(o.created_at).toLocaleString("en-GB")}
+                  {formatDhakaDateTime(o.created_at)}
                 </td>
                 <td className="p-3 text-right">
                   <Link

@@ -26,25 +26,46 @@ import { ProductDescription } from "@/components/ProductDescription";
 import { toPlainDescription } from "@/lib/description";
 import { useI18n } from "@/lib/i18n";
 import { resolveSizeGroups, defaultSizesFor } from "@/lib/sizes";
+import { getProductBySlug } from "@/lib/shop.functions";
+import { toProduct } from "@/lib/products-store";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbJsonLd, buildSeoHead, productJsonLd } from "@/lib/seo";
 
 export const Route = createFileRoute("/product/$slug")({
-  head: ({ params }) => {
-    const p = getProduct(params.slug);
-    return {
-      meta: [
-        { title: p ? `${p.name} — Ahsan Fashion` : "Product — Ahsan Fashion" },
-        {
-          name: "description",
-          content: p
-            ? toPlainDescription(p.description)
-            : "Premium fashion product at Ahsan Fashion.",
-        },
-        { property: "og:title", content: p?.name ?? "Product" },
-        { property: "og:description", content: p ? toPlainDescription(p.description) : "" },
-        { property: "og:type", content: "product" },
-        { name: "twitter:card", content: "summary_large_image" },
-      ],
-    };
+  loader: async ({ params }) => {
+    try {
+      const row = await getProductBySlug({ data: { slug: params.slug } });
+      if (row) return { product: toProduct(row) };
+    } catch {
+      /* fall back to bundled catalog */
+    }
+    return { product: getProduct(params.slug) ?? null };
+  },
+  head: ({ params, loaderData }) => {
+    const p = loaderData?.product ?? getProduct(params.slug);
+    const title = p ? `${p.name} — Ahsan Fashion` : "প্রোডাক্ট — Ahsan Fashion";
+    const desc = p
+      ? `${toPlainDescription(p.description)} দাম: ৳${p.price}। সারাদেশে ক্যাশ অন ডেলিভারি ও ৭ দিনের রিটার্ন।`
+      : "Ahsan Fashion-এর প্রিমিয়াম কালেকশন — সারাদেশে ক্যাশ অন ডেলিভারি।";
+    return buildSeoHead({
+      title,
+      description: desc,
+      path: `/product/${params.slug}`,
+      image: p?.images?.[0] ?? p?.image,
+      imageAlt: p?.name ?? "Ahsan Fashion Product",
+      type: "product",
+      keywords: p ? `${p.name}, ${p.category}, Ahsan Fashion, buy online Bangladesh` : undefined,
+      extraMeta: p
+        ? [
+            { property: "product:price:amount", content: String(p.price) },
+            { property: "product:price:currency", content: "BDT" },
+            {
+              property: "product:availability",
+              content: p.stock > 0 ? "in stock" : "out of stock",
+            },
+          ]
+        : [],
+    });
   },
   component: ProductPage,
   notFoundComponent: () => (
@@ -76,8 +97,9 @@ function ProductPageSkeleton() {
 
 function ProductPage() {
   const { slug } = Route.useParams();
+  const loaderData = Route.useLoaderData();
   const { getBySlug, loading } = useProducts();
-  const p = getBySlug(slug);
+  const p = getBySlug(slug) ?? loaderData?.product ?? undefined;
   // While the storefront query is still in flight there are no products yet —
   // throwing notFound() here would flash "Product not found" on every load.
   if (!p && loading) return <ProductPageSkeleton />;
@@ -122,11 +144,24 @@ function ProductDetail({ p }: { p: Product }) {
       await navigator.clipboard.writeText(window.location.href);
       setCopied(true);
       setTimeout(() => setCopied(false), 1600);
-    } catch {}
+    } catch {
+      // clipboard API unavailable or permission denied
+    }
   };
 
   return (
     <div className="min-h-screen bg-background">
+      <JsonLd
+        data={[
+          productJsonLd(p),
+          breadcrumbJsonLd([
+            { name: "হোম", path: "/" },
+            { name: "শপ", path: "/shop" },
+            { name: p.category || p.categorySlug, path: `/category/${p.categorySlug}` },
+            { name: p.name, path: `/product/${p.slug}` },
+          ]),
+        ]}
+      />
       <Header />
       <main className="mx-auto w-full max-w-7xl overflow-x-clip px-3 py-5 pb-28 sm:px-4 sm:py-8 lg:pb-8">
         {/* Breadcrumb */}

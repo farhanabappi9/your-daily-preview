@@ -3,11 +3,19 @@ import { useQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { listOrders } from "@/lib/admin.functions";
 import { formatBDT } from "@/lib/products";
+import { useOrdersRealtime } from "@/lib/use-orders-realtime";
 
 export const Route = createFileRoute("/admin/customers")({ component: CustomersPage });
 
 function CustomersPage() {
-  const { data } = useQuery({ queryKey: ["admin-orders"], queryFn: () => listOrders() });
+  useOrdersRealtime();
+  const { data, isLoading, isError, error } = useQuery({
+    queryKey: ["admin-orders"],
+    queryFn: () => listOrders(),
+    staleTime: 0,
+    refetchOnWindowFocus: true,
+    refetchInterval: 30_000,
+  });
   const [q, setQ] = useState("");
 
   const customers = useMemo(() => {
@@ -35,6 +43,11 @@ function CustomersPage() {
   return (
     <div className="space-y-4">
       <h1 className="text-xl font-bold sm:text-2xl">Customers ({customers.length})</h1>
+      {isError && (
+        <div className="rounded-md border border-destructive/40 bg-destructive/10 p-3 text-xs text-destructive">
+          কাস্টমার তালিকা লোড করা যায়নি: {error instanceof Error ? error.message : String(error)}
+        </div>
+      )}
       <input
         value={q}
         onChange={(e) => setQ(e.target.value)}
@@ -53,6 +66,13 @@ function CustomersPage() {
             </tr>
           </thead>
           <tbody>
+            {isLoading && (
+              <tr>
+                <td colSpan={5} className="p-6 text-center text-muted-foreground">
+                  লোড হচ্ছে…
+                </td>
+              </tr>
+            )}
             {customers.map((c) => (
               <tr key={c.phone} className="border-t">
                 <td className="p-3">
@@ -69,7 +89,7 @@ function CustomersPage() {
                 </td>
               </tr>
             ))}
-            {customers.length === 0 && (
+            {!isLoading && customers.length === 0 && (
               <tr>
                 <td colSpan={5} className="p-6 text-center text-muted-foreground">
                   এখনো কোনো কাস্টমার নেই।

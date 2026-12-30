@@ -3,20 +3,35 @@ import { useQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { listOrders } from "@/lib/admin.functions";
 import { formatBDT } from "@/lib/products";
-import { Download } from "lucide-react";
+import {
+  dhakaDateKey,
+  dhakaDateKeyOffset,
+  dhakaDayEndMs,
+  dhakaDayStartMs,
+  formatDhakaDateTime,
+} from "@/lib/bd-time";
+import { useOrdersRealtime } from "@/lib/use-orders-realtime";
+import { Download, RefreshCw } from "lucide-react";
 
 export const Route = createFileRoute("/admin/reports")({ component: ReportsPage });
 
-const iso = (d: Date) => d.toISOString().slice(0, 10);
-
 function ReportsPage() {
-  const { data, isLoading } = useQuery({ queryKey: ["admin-orders"], queryFn: () => listOrders() });
-  const [from, setFrom] = useState(iso(new Date(Date.now() - 29 * 864e5)));
-  const [to, setTo] = useState(iso(new Date()));
+  useOrdersRealtime();
+
+  const { data, isLoading, isError, error, refetch } = useQuery({
+    queryKey: ["admin-orders"],
+    queryFn: () => listOrders(),
+    staleTime: 0,
+    refetchOnMount: "always",
+    refetchOnWindowFocus: true,
+    refetchInterval: 15_000,
+  });
+  const [from, setFrom] = useState(() => dhakaDateKeyOffset(-29));
+  const [to, setTo] = useState(() => dhakaDateKey(new Date()));
 
   const rows = useMemo(() => {
-    const start = new Date(from + "T00:00:00").getTime();
-    const end = new Date(to + "T23:59:59").getTime();
+    const start = dhakaDayStartMs(from);
+    const end = dhakaDayEndMs(to);
     return ((data ?? []) as any[]).filter((o) => {
       const t = new Date(o.created_at).getTime();
       return t >= start && t <= end;
@@ -24,28 +39,35 @@ function ReportsPage() {
   }, [data, from, to]);
 
   const valid = rows.filter((o) => o.status !== "cancelled" && o.status !== "returned");
-  const revenue = valid.reduce((s, o) => s + Number(o.total), 0);
+  const grossOrderValue = rows.reduce((s, o) => s + (Number(o.total) || 0), 0);
+  const revenue = valid.reduce((s, o) => s + (Number(o.total) || 0), 0);
   const delivered = rows.filter((o) => o.status === "delivered").length;
   const cancelled = rows.filter((o) => o.status === "cancelled" || o.status === "returned").length;
   const avg = valid.length ? revenue / valid.length : 0;
 
   const byDay = useMemo(() => {
-    const map = new Map<string, number>();
-    valid.forEach((o) => {
-      const k = new Date(o.created_at).toISOString().slice(0, 10);
-      map.set(k, (map.get(k) ?? 0) + Number(o.total));
+    const map = new Map<string, { total: number; active: number; count: number }>();
+    rows.forEach((o) => {
+      const k = dhakaDateKey(o.created_at);
+      if (!k) return;
+      const cur = map.get(k) ?? { total: 0, active: 0, count: 0 };
+      const v = Number(o.total) || 0;
+      cur.count += 1;
+      cur.total += v;
+      if (o.status !== "cancelled" && o.status !== "returned") cur.active += v;
+      map.set(k, cur);
     });
     return [...map.entries()].sort((a, b) => a[0].localeCompare(b[0]));
-  }, [valid]);
-  const peak = Math.max(1, ...byDay.map(([, v]) => v));
+  }, [rows]);
+  const peak = Math.max(1, ...byDay.map(([, v]) => v.total));
 
   const topProducts = useMemo(() => {
     const map = new Map<string, { name: string; qty: number; total: number }>();
     valid.forEach((o) =>
       (o.order_items ?? []).forEach((it: any) => {
         const e = map.get(it.name) ?? { name: it.name, qty: 0, total: 0 };
-        e.qty += it.quantity;
-        e.total += it.quantity * Number(it.price);
+        e.qty += Number(it.quantity) || 0;
+        e.total += (Number(it.quantity) || 0) * (Number(it.price) || 0);
         map.set(it.name, e);
       }),
     );
@@ -53,15 +75,15 @@ function ReportsPage() {
   }, [valid]);
 
   const exportCsv = () => {
-    const head = ["Order no", "Date", "Customer", "Phone", "Status", "Payment", "Total"];
+    const head = ["Order no", "Date (BD)", "Customer", "Phone", "Status", "Payment", "Total"];
     const body = rows.map((o) => [
       o.order_no,
-      new Date(o.created_at).toLocaleString("en-GB"),
+      formatDhakaDateTime(o.created_at),
       o.customer_name,
       o.phone,
       o.status,
       o.payment_status,
-      Number(o.total),
+      Number(o.total) || 0,
     ]);
     const csv = [head, ...body]
       .map((r) => r.map((c) => `"${String(c ?? "").replace(/"/g, '""')}"`).join(","))
@@ -76,13 +98,29 @@ function ReportsPage() {
 
   if (isLoading) return <p className="text-sm text-muted-foreground">লোড হচ্ছে…</p>;
 
+  if (isError) {
+    return (
+      <div className="space-y-3 rounded-lg border border-destructive/40 bg-destructive/10 p-4 text-sm text-destructive">
+        <p className="font-semibold">রিপোর্ট লোড করা যায়নি</p>
+        <p className="text-xs">{error instanceof Error ? error.message : String(error)}</p>
+        <button
+          type="button"
+          onClick={() => void refetch()}
+          className="inline-flex items-center gap-2 rounded-md border border-destructive/40 bg-background px-3 py-1.5 text-xs font-medium text-foreground"
+        >
+          <RefreshCw className="h-3.5 w-3.5" /> আবার চেষ্টা করুন
+        </button>
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-5">
       <h1 className="text-xl font-bold sm:text-2xl">Reports</h1>
 
       <div className="flex flex-wrap items-end gap-3 rounded-lg border bg-card p-4">
         <label className="space-y-1 text-xs text-muted-foreground">
-          <span className="block">From</span>
+          <span className="block">From (BD)</span>
           <input
             type="date"
             value={from}
@@ -91,7 +129,7 @@ function ReportsPage() {
           />
         </label>
         <label className="space-y-1 text-xs text-muted-foreground">
-          <span className="block">To</span>
+          <span className="block">To (BD)</span>
           <input
             type="date"
             value={to}
@@ -101,21 +139,21 @@ function ReportsPage() {
         </label>
         <button
           onClick={exportCsv}
-          className="flex items-center gap-2 rounded-md border px-3 py-2 text-sm font-medium"
+          className="flex items-center gap-2 rounded-md border px-3 py-2 text-sm font-medium hover:bg-muted"
         >
           <Download className="h-4 w-4" /> CSV export
         </button>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <Stat label="বিক্রি" value={formatBDT(revenue)} />
-        <Stat label="অর্ডার" value={String(rows.length)} />
-        <Stat label="ডেলিভারড" value={String(delivered)} />
+        <Stat label="মোট অর্ডার ভ্যালু (সব)" value={formatBDT(grossOrderValue)} />
+        <Stat label="নেট বিক্রি (বাতিল/রিটার্ন বাদে)" value={formatBDT(revenue)} />
+        <Stat label="অর্ডার / ডেলিভারড" value={`${rows.length} / ${delivered}`} />
         <Stat label="গড় অর্ডার ভ্যালু" value={formatBDT(Math.round(avg))} />
       </div>
 
       <div className="rounded-lg border bg-card p-4">
-        <h2 className="mb-4 font-semibold">দৈনিক বিক্রি</h2>
+        <h2 className="mb-4 font-semibold">দৈনিক অর্ডার ভ্যালু (BD সময়)</h2>
         {byDay.length === 0 ? (
           <p className="text-sm text-muted-foreground">এই সময়ে কোন অর্ডার নেই।</p>
         ) : (
@@ -123,9 +161,9 @@ function ReportsPage() {
             {byDay.map(([d, v]) => (
               <div key={d} className="flex min-w-[14px] flex-1 flex-col items-center gap-1">
                 <div
-                  title={`${d}: ${formatBDT(v)}`}
+                  title={`${d}: মোট ${formatBDT(v.total)} (${v.count} অর্ডার) · সক্রিয় ${formatBDT(v.active)}`}
                   className="w-full rounded-t bg-primary"
-                  style={{ height: `${Math.max(4, (v / peak) * 130)}px` }}
+                  style={{ height: `${Math.max(4, (v.total / peak) * 130)}px` }}
                 />
                 <span className="text-[9px] text-muted-foreground">{d.slice(5)}</span>
               </div>
@@ -155,7 +193,8 @@ function ReportsPage() {
       </div>
 
       <p className="text-xs text-muted-foreground">
-        বাতিল/রিটার্ন হওয়া {cancelled} টি অর্ডার বিক্রির হিসাব থেকে বাদ দেওয়া হয়েছে।
+        বাতিল/রিটার্ন হওয়া {cancelled} টি অর্ডার নেট বিক্রির হিসাব থেকে বাদ দেওয়া হয়েছে (মোট
+        অর্ডার ভ্যালুতে সব অর্ডার অন্তর্ভুক্ত)।
       </p>
     </div>
   );

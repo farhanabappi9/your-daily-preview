@@ -80,7 +80,7 @@ function buildSteadfastPayload(order: OrderForCourier, codOverride?: number) {
 
 export const sendOrderToCourier = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: { id: string; codAmount?: number }) =>
+  .validator((d: { id: string; codAmount?: number }) =>
     z
       .object({
         id: z.string().uuid(),
@@ -153,7 +153,7 @@ export const sendOrderToCourier = createServerFn({ method: "POST" })
 
 export const bulkSendOrdersToCourier = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: { ids: string[] }) =>
+  .validator((d: { ids: string[] }) =>
     z.object({ ids: z.array(z.string().uuid()).min(1).max(500) }).parse(d),
   )
   .handler(async ({ data, context }) => {
@@ -227,7 +227,7 @@ export const bulkSendOrdersToCourier = createServerFn({ method: "POST" })
 
 export const refreshCourierStatus = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: { id: string }) => z.object({ id: z.string().uuid() }).parse(d))
+  .validator((d: { id: string }) => z.object({ id: z.string().uuid() }).parse(d))
   .handler(async ({ data, context }) => {
     const db = context.supabase as any;
     const { data: order, error } = await db

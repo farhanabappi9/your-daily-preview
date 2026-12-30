@@ -40,11 +40,17 @@ function OrderDetail() {
 
   const patch = async (p: any) => {
     setSaving(true);
+    setNote(null);
     try {
       await updateOrder({ data: { id, ...p } });
-      await qc.invalidateQueries({ queryKey: ["admin-order", id] });
-      await qc.invalidateQueries({ queryKey: ["admin-orders"] });
-      await qc.invalidateQueries({ queryKey: ["admin-dashboard"] });
+      await Promise.all([
+        qc.invalidateQueries({ queryKey: ["admin-order", id] }),
+        qc.invalidateQueries({ queryKey: ["admin-orders"] }),
+        qc.invalidateQueries({ queryKey: ["admin-dashboard"] }),
+      ]);
+      setNote("আপডেট সংরক্ষিত হয়েছে ✅");
+    } catch (e: any) {
+      setNote(`আপডেট ব্যর্থ: ${String(e?.message ?? e)}`);
     } finally {
       setSaving(false);
     }
@@ -66,7 +72,11 @@ function OrderDetail() {
           : res.error,
       );
       if (res.ok) setCodInput(null);
-      await qc.invalidateQueries({ queryKey: ["admin-order", id] });
+      await Promise.all([
+        qc.invalidateQueries({ queryKey: ["admin-order", id] }),
+        qc.invalidateQueries({ queryKey: ["admin-orders"] }),
+        qc.invalidateQueries({ queryKey: ["admin-dashboard"] }),
+      ]);
     } catch (e: any) {
       setCourierMsg(String(e?.message ?? e));
     } finally {
@@ -80,7 +90,11 @@ function OrderDetail() {
     try {
       const res = await refreshCourierStatus({ data: { id } });
       setCourierMsg(`Delivery status: ${res.delivery_status}`);
-      await qc.invalidateQueries({ queryKey: ["admin-order", id] });
+      await Promise.all([
+        qc.invalidateQueries({ queryKey: ["admin-order", id] }),
+        qc.invalidateQueries({ queryKey: ["admin-orders"] }),
+        qc.invalidateQueries({ queryKey: ["admin-dashboard"] }),
+      ]);
     } catch (e: any) {
       setCourierMsg(String(e?.message ?? e));
     } finally {
@@ -109,9 +123,16 @@ function OrderDetail() {
           <button
             onClick={async () => {
               if (!confirm("এই অর্ডারটি মুছে ফেলবেন?")) return;
-              await deleteOrder({ data: { id } });
-              qc.invalidateQueries({ queryKey: ["admin-orders"] });
-              navigate({ to: "/admin/orders" });
+              try {
+                await deleteOrder({ data: { id } });
+                await Promise.all([
+                  qc.invalidateQueries({ queryKey: ["admin-orders"] }),
+                  qc.invalidateQueries({ queryKey: ["admin-dashboard"] }),
+                ]);
+                navigate({ to: "/admin/orders" });
+              } catch (e: any) {
+                setNote(`মুছে ফেলা ব্যর্থ: ${String(e?.message ?? e)}`);
+              }
             }}
             className="flex items-center gap-2 rounded-md border border-destructive px-3 py-2 text-sm text-destructive"
           >

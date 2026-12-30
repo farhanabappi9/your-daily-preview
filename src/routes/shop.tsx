@@ -7,29 +7,26 @@ import { formatMoney, formatNumber } from "@/lib/format";
 import { LayoutGrid, List, RotateCcw, Search, SlidersHorizontal } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useI18n } from "@/lib/i18n";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbJsonLd, buildSeoHead, collectionPageJsonLd } from "@/lib/seo";
 
 export const Route = createFileRoute("/shop")({
   validateSearch: (search: Record<string, unknown>): { q?: string } => ({
     q: typeof search.q === "string" && search.q ? search.q : undefined,
   }),
-  head: () => ({
-    meta: [
-      { title: "Shop All Products — Ahsan Fashion" },
-      {
-        name: "description",
-        content:
-          "Browse premium sarees, panjabis, three piece sets and gift combos with cash on delivery across Bangladesh.",
-      },
-      { property: "og:title", content: "Shop All Products — Ahsan Fashion" },
-      {
-        property: "og:description",
-        content:
-          "Browse premium sarees, panjabis, three piece sets and gift combos with cash on delivery.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: ({ match }) => {
+    const q = (match.search as { q?: string } | undefined)?.q;
+    return buildSeoHead({
+      title: q ? `"${q}" সার্চ ফলাফল — Ahsan Fashion` : "সব প্রোডাক্ট — Ahsan Fashion শপ",
+      description:
+        "Ahsan Fashion-এর সব প্রিমিয়াম পাঞ্জাবি, শাড়ি, কাপল সেট, শার্ট গিফট কম্বো ও লেডিস কালেকশন ব্রাউজ করুন। সারাদেশে ক্যাশ অন ডেলিভারি।",
+      path: "/shop",
+      robots: q
+        ? "noindex, follow"
+        : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      keywords: "Ahsan Fashion shop, panjabi price in BD, saree price BD, couple set, shirt gift combo",
+    });
+  },
   component: Shop,
 });
 
@@ -85,6 +82,21 @@ function Shop() {
 
   return (
     <div className="min-h-screen bg-background">
+      <JsonLd
+        data={[
+          collectionPageJsonLd({
+            name: "সব প্রোডাক্ট — Ahsan Fashion",
+            description:
+              "Ahsan Fashion-এর সব প্রিমিয়াম পাঞ্জাবি, শাড়ি, কাপল সেট, শার্ট গিফট কম্বো ও লেডিস কালেকশন ব্রাউজ করুন।",
+            path: "/shop",
+            numberOfItems: filtered.length,
+          }),
+          breadcrumbJsonLd([
+            { name: "হোম", path: "/" },
+            { name: "শপ", path: "/shop" },
+          ]),
+        ]}
+      />
       <Header />
 
       {/* Hero band */}

@@ -10,7 +10,7 @@ import { formatMoney, formatNumber } from "@/lib/format";
 import { trackPurchase } from "@/lib/pixel";
 import { ttCompletePayment } from "@/lib/tiktok-pixel";
 import { gtmPurchase } from "@/lib/gtm";
-import { useEffect, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 
 type SavedOrder = {
   orderId: string;
@@ -70,7 +70,7 @@ export const Route = createFileRoute("/thank-you")({
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
-      { name: "robots", content: "noindex" },
+      { name: "robots", content: "noindex, nofollow" },
     ],
   }),
   component: ThankYou,
@@ -86,25 +86,29 @@ function ThankYou() {
   });
 
   const r: any = receipt;
-  const data: SavedOrder | null = r
-    ? {
-        orderId: r.order_no,
-        form: { name: r.customer_name, phone: r.phone, address: r.address },
-        total: Number(r.total),
-        subtotal: Number(r.subtotal),
-        shipping: Number(r.shipping),
-        discount: Number(r.discount ?? 0),
-        createdAt: r.created_at,
-        items: (r.order_items ?? []).map((it: any) => ({
-          id: it.id,
-          productId: String(it.product_id ?? it.id),
-          name: splitSizes(it.name).name,
-          sizeText: splitSizes(it.name).sizeText,
-          price: Number(it.price),
-          quantity: it.quantity,
-        })),
-      }
-    : null;
+  const data: SavedOrder | null = useMemo(
+    () =>
+      r
+        ? {
+            orderId: r.order_no,
+            form: { name: r.customer_name, phone: r.phone, address: r.address },
+            total: Number(r.total),
+            subtotal: Number(r.subtotal),
+            shipping: Number(r.shipping),
+            discount: Number(r.discount ?? 0),
+            createdAt: r.created_at,
+            items: (r.order_items ?? []).map((it: any) => ({
+              id: it.id,
+              productId: String(it.product_id ?? it.id),
+              name: splitSizes(it.name).name,
+              sizeText: splitSizes(it.name).sizeText,
+              price: Number(it.price),
+              quantity: it.quantity,
+            })),
+          }
+        : null,
+    [r],
+  );
 
   const subtotal = data?.subtotal ?? 0;
 
@@ -145,7 +149,7 @@ function ThankYou() {
         quantity: i.quantity,
       })),
     });
-  }, [data?.orderId, data?.total, data?.items]);
+  }, [data]);
 
   return (
     <div className="min-h-screen bg-background">

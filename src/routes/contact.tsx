@@ -5,16 +5,18 @@ import { Phone, MapPin, MessageCircle, Facebook } from "lucide-react";
 import { useState } from "react";
 import { useI18n } from "@/lib/i18n";
 import { CONTACT } from "@/lib/contact";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbJsonLd, buildSeoHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/contact")({
-  head: () => ({
-    meta: [
-      { title: "Contact Us — Ahsan Fashion" },
-      { name: "description", content: "Get in touch with Ahsan Fashion support." },
-      { property: "og:title", content: "Contact Us — Ahsan Fashion" },
-      { property: "og:description", content: "Contact Ahsan Fashion team." },
-    ],
-  }),
+  head: () =>
+    buildSeoHead({
+      title: "যোগাযোগ — Ahsan Fashion",
+      description:
+        "Ahsan Fashion-এর সাথে যোগাযোগ করুন — ফোন 01709-687389, WhatsApp বা Facebook। অর্ডার ও কাস্টমার সাপোর্টের জন্য আমরা সবসময় প্রস্তুত।",
+      path: "/contact",
+      keywords: "contact Ahsan Fashion, Ahsan Fashion phone number, Ahsan Fashion Mirpur Dhaka",
+    }),
   component: Contact,
 });
 
@@ -23,6 +25,12 @@ function Contact() {
   const { t } = useI18n();
   return (
     <div className="min-h-screen bg-background">
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "হোম", path: "/" },
+          { name: "যোগাযোগ", path: "/contact" },
+        ])}
+      />
       <Header />
       <main className="mx-auto max-w-5xl px-4 py-12 animate-fade-in-up">
         <h1 className="mb-8 font-display text-4xl font-bold">{t("contact.title")}</h1>

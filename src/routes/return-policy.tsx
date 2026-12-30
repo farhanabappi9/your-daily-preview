@@ -2,16 +2,18 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { useI18n } from "@/lib/i18n";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbJsonLd, buildSeoHead, SUPPORT_EMAIL } from "@/lib/seo";
 
 export const Route = createFileRoute("/return-policy")({
-  head: () => ({
-    meta: [
-      { title: "Return Policy — Ahsan Fashion" },
-      { name: "description", content: "Return, refund and shipping policy of Ahsan Fashion." },
-      { property: "og:title", content: "Return Policy — Ahsan Fashion" },
-      { property: "og:description", content: "How returns and refunds work at Ahsan Fashion." },
-    ],
-  }),
+  head: () =>
+    buildSeoHead({
+      title: "রিটার্ন ও রিফান্ড নীতি — Ahsan Fashion",
+      description:
+        "Ahsan Fashion-এর ৭ দিনের রিটার্ন, এক্সচেঞ্জ, রিফান্ড ও ডেলিভারি চার্জ নীতি। ঢাকার ভিতরে ৳৭০, বাইরে ৳১৩০ এবং ৳২,০০০+ অর্ডারে ফ্রি শিপিং।",
+      path: "/return-policy",
+      keywords: "Ahsan Fashion return policy, refund, exchange, delivery charge Bangladesh",
+    }),
   component: ReturnPolicy,
 });
 
@@ -19,6 +21,12 @@ function ReturnPolicy() {
   const { lang, t } = useI18n();
   return (
     <div className="min-h-screen bg-background">
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "হোম", path: "/" },
+          { name: "রিটার্ন নীতি", path: "/return-policy" },
+        ])}
+      />
       <Header />
       <main className="mx-auto max-w-4xl px-4 py-12 animate-fade-in-up">
         <h1 className="mb-6 font-display text-4xl font-bold">{t("policy.return")}</h1>
@@ -44,7 +52,7 @@ function ReturnPolicy() {
                 ফ্রি শিপিং।
               </p>
               <h2 className="pt-2 text-xl font-semibold text-foreground">৫. যোগাযোগ</h2>
-              <p>রিটার্ন / এক্সচেঞ্জের জন্য: 01709-687389 বা support@nmfashion.demo</p>
+              <p>রিটার্ন / এক্সচেঞ্জের জন্য: 01709-687389 বা {SUPPORT_EMAIL}</p>
             </>
           ) : (
             <>
@@ -67,7 +75,7 @@ function ReturnPolicy() {
                 2,000.
               </p>
               <h2 className="pt-2 text-xl font-semibold text-foreground">5. Contact</h2>
-              <p>For returns / exchange: 01709-687389 or support@nmfashion.demo.</p>
+              <p>For returns / exchange: 01709-687389 or {SUPPORT_EMAIL}.</p>
             </>
           )}
         </div>
