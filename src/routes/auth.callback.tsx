@@ -1,6 +1,6 @@
 import { createFileRoute, useRouter } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { isSupabaseConfigured, supabase } from "@/integrations/supabase/client";
+import { ensureSupabaseConfigured, supabase } from "@/integrations/supabase/client";
 import { reportAuthLinkFailure } from "@/lib/admin.functions";
 
 export const Route = createFileRoute("/auth/callback")({
@@ -24,10 +24,11 @@ function AuthCallback() {
     let cancelled = false;
 
     const run = async () => {
-      if (!isSupabaseConfigured()) {
+      const ok = await ensureSupabaseConfigured();
+      if (!ok) {
         setReport({
           reason: "not_configured",
-          hint: "Supabase is not configured. Add VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY to enable sign-in.",
+          hint: "Supabase কনফিগার করা নেই। Cloudflare-এ VITE_SUPABASE_URL ও VITE_SUPABASE_PUBLISHABLE_KEY যোগ করুন।",
         });
         setState("failed");
         return;

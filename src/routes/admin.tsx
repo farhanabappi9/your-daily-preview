@@ -1,7 +1,10 @@
 import { createFileRoute, Link, Outlet, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { isSupabaseConfigured, supabase } from "@/integrations/supabase/client";
+import {
+  ensureSupabaseConfigured,
+  supabase,
+} from "@/integrations/supabase/client";
 import { amIAdmin, getAccountStatusFn, repairPrimaryAdmin } from "@/lib/admin.functions";
 import logoAsset from "@/assets/af-logo.jpeg.asset.json";
 import { PRIMARY_ADMIN_EMAIL, SUPER_ADMIN_SETUP_SQL } from "@/lib/super-admin-sql";
@@ -63,25 +66,30 @@ function AdminLayout() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
 
   useEffect(() => {
-    if (!isSupabaseConfigured()) {
-      setReady(true);
-      return;
-    }
+    let active = true;
     let unsub: (() => void) | undefined;
-    try {
-      supabase.auth
-        .getSession()
-        .then(({ data }) => {
-          setSession(data.session);
-          setReady(true);
-        })
-        .catch(() => setReady(true));
-      const { data: sub } = supabase.auth.onAuthStateChange((_e, s) => setSession(s));
-      unsub = () => sub.subscription.unsubscribe();
-    } catch {
-      setReady(true);
-    }
-    return () => unsub?.();
+    (async () => {
+      const ok = await ensureSupabaseConfigured();
+      if (!active) return;
+      if (!ok) {
+        setReady(true);
+        return;
+      }
+      try {
+        const { data } = await supabase.auth.getSession();
+        if (!active) return;
+        setSession(data.session);
+        setReady(true);
+        const { data: sub } = supabase.auth.onAuthStateChange((_e, s) => setSession(s));
+        unsub = () => sub.subscription.unsubscribe();
+      } catch {
+        if (active) setReady(true);
+      }
+    })();
+    return () => {
+      active = false;
+      unsub?.();
+    };
   }, []);
 
   const roleQuery = useQuery({
@@ -248,12 +256,16 @@ function AdminLogin() {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!isSupabaseConfigured()) {
-      setMsg("Supabase is not configured. Add VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY to enable admin login.");
-      return;
-    }
     setBusy(true);
     setMsg("");
+    const ok = await ensureSupabaseConfigured();
+    if (!ok) {
+      setBusy(false);
+      setMsg(
+        "Supabase কনফিগার করা নেই। Cloudflare → Settings → Variables-এ VITE_SUPABASE_URL ও VITE_SUPABASE_PUBLISHABLE_KEY যোগ করে পুনরায় ডিপ্লয় করুন।",
+      );
+      return;
+    }
     try {
       if (mode === "login") {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
@@ -273,12 +285,16 @@ function AdminLogin() {
   };
 
   const sendMagicLink = async () => {
-    if (!isSupabaseConfigured()) {
-      setMsg("Supabase is not configured. Add VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY to enable admin login.");
-      return;
-    }
     setBusy(true);
     setMsg("");
+    const ok = await ensureSupabaseConfigured();
+    if (!ok) {
+      setBusy(false);
+      setMsg(
+        "Supabase কনফিগার করা নেই। Cloudflare → Settings → Variables-এ VITE_SUPABASE_URL ও VITE_SUPABASE_PUBLISHABLE_KEY যোগ করে পুনরায় ডিপ্লয় করুন।",
+      );
+      return;
+    }
     const { error } = await supabase.auth.signInWithOtp({
       email,
       options: { emailRedirectTo: window.location.origin + "/auth/callback" },

@@ -29,14 +29,26 @@ function createSupabaseFetch(supabaseKey: string): typeof fetch {
   };
 }
 
+let runtimeConfig: { url?: string; key?: string } = {};
+let runtimePromise: Promise<boolean> | null = null;
+
 function readSupabaseEnv() {
   const SUPABASE_URL =
     import.meta.env.VITE_SUPABASE_URL ||
+    runtimeConfig.url ||
     (typeof process !== "undefined" ? process.env?.SUPABASE_URL : undefined);
   const SUPABASE_PUBLISHABLE_KEY =
     import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY ||
+    runtimeConfig.key ||
     (typeof process !== "undefined" ? process.env?.SUPABASE_PUBLISHABLE_KEY : undefined);
   return { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY };
+}
+
+export function setRuntimeSupabaseConfig(url: string, publishableKey: string) {
+  if (url && publishableKey) {
+    runtimeConfig = { url, key: publishableKey };
+    _supabase = undefined;
+  }
 }
 
 export function isSupabaseConfigured(): boolean {
@@ -44,9 +56,37 @@ export function isSupabaseConfigured(): boolean {
   return Boolean(SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY);
 }
 
+/**
+ * Ensures the browser Supabase client has its public URL + publishable key.
+ * If VITE_* vars were not baked in at build time (e.g. only runtime secrets
+ * were set on Cloudflare Workers), fetches those two public values from the
+ * server once and caches them.
+ */
+export async function ensureSupabaseConfigured(): Promise<boolean> {
+  if (isSupabaseConfigured()) return true;
+  if (typeof window === "undefined") return false;
+  if (!runtimePromise) {
+    runtimePromise = import("@/lib/admin.functions")
+      .then(({ getPublicSupabaseConfigFn }) => getPublicSupabaseConfigFn())
+      .then((cfg) => {
+        if (cfg?.url && cfg?.publishableKey) {
+          setRuntimeSupabaseConfig(cfg.url, cfg.publishableKey);
+          return true;
+        }
+        return false;
+      })
+      .catch(() => false)
+      .finally(() => {
+        // allow retry later if it failed transiently
+        if (!isSupabaseConfigured()) runtimePromise = null;
+      });
+  }
+  return runtimePromise;
+}
+
 function createSupabaseClient() {
   // Use import.meta.env for client-side (Vite build-time replacement)
-  // Fall back to process.env for SSR (server-side rendering)
+  // Fall back to runtime public config / process.env for SSR
   const { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } = readSupabaseEnv();
 
   if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) {

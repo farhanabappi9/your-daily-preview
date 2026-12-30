@@ -10,6 +10,25 @@ export type AdminIdentity = {
   setupMissing: boolean;
 };
 
+/** Public (non-secret) Supabase config fallback when VITE_* build vars were not baked in. */
+export const getPublicSupabaseConfigFn = createServerFn({ method: "GET" }).handler(async () => {
+  let buildUrl: string | undefined;
+  let buildKey: string | undefined;
+  try {
+    buildUrl = import.meta.env.VITE_SUPABASE_URL as string | undefined;
+    buildKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined;
+  } catch {
+    // import.meta.env unavailable in this runtime
+  }
+  const url = buildUrl || process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL || "";
+  const publishableKey =
+    buildKey ||
+    process.env.SUPABASE_PUBLISHABLE_KEY ||
+    process.env.VITE_SUPABASE_PUBLISHABLE_KEY ||
+    "";
+  return { url, publishableKey };
+});
+
 export const amIAdmin = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }): Promise<AdminIdentity> => {
