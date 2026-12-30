@@ -1,0 +1,471 @@
+2026-12-30T18:53:10.543Z	Initializing build environment...
+2026-12-30T18:53:22.622Z	Success: Finished initializing build environment
+2026-12-30T18:53:23.233Z	Cloning repository...
+2026-12-30T18:53:24.256Z	Restoring from dependencies cache
+2026-12-30T18:53:24.259Z	Restoring from build output cache
+2026-12-30T18:53:24.268Z	Detected the following tools from environment: bun@1.4.4, npm@10.9.2, nodejs@24.22.1
+2026-12-30T18:53:24.413Z	Installing project dependencies: bun install --frozen-lockfile
+2026-12-30T18:53:24.666Z	bun install v1.4.4 (38afee6c8)
+2026-12-30T18:53:31.139Z	
+2026-12-30T18:53:31.139Z	+ @eslint/js@9.39.5
+2026-12-30T18:53:31.141Z	+ @lovable.dev/vite-tanstack-config@2.8.4
+2026-12-30T18:53:31.141Z	+ @types/node@22.20.1
+2026-12-30T18:53:31.142Z	+ @types/react@19.2.17
+2026-12-30T18:53:31.142Z	+ @types/react-dom@19.2.3
+2026-12-30T18:53:31.142Z	+ @vitejs/plugin-react@5.2.0
+2026-12-30T18:53:31.142Z	+ eslint@9.39.5
+2026-12-30T18:53:31.143Z	+ eslint-config-prettier@10.1.8
+2026-12-30T18:53:31.143Z	+ eslint-plugin-prettier@5.5.6
+2026-12-30T18:53:31.143Z	+ eslint-plugin-react-hooks@5.2.0
+2026-12-30T18:53:31.143Z	+ eslint-plugin-react-refresh@0.4.26
+2026-12-30T18:53:31.143Z	+ globals@15.15.0
+2026-12-30T18:53:31.144Z	+ nitro@3.0.260603-beta
+2026-12-30T18:53:31.144Z	+ prettier@3.9.6
+2026-12-30T18:53:31.144Z	+ typescript@5.9.3
+2026-12-30T18:53:31.144Z	+ typescript-eslint@8.65.0
+2026-12-30T18:53:31.145Z	+ vite@8.1.5
+2026-12-30T18:53:31.145Z	+ wrangler@4.115.0
+2026-12-30T18:53:31.145Z	+ @hookform/resolvers@5.5.7
+2026-12-30T18:53:31.145Z	+ @radix-ui/react-accordion@1.2.20
+2026-12-30T18:53:31.145Z	+ @radix-ui/react-alert-dialog@1.1.23
+2026-12-30T18:53:31.145Z	+ @radix-ui/react-aspect-ratio@1.1.15
+2026-12-30T18:53:31.146Z	+ @radix-ui/react-avatar@1.2.6
+2026-12-30T18:53:31.146Z	+ @radix-ui/react-checkbox@1.3.11
+2026-12-30T18:53:31.146Z	+ @radix-ui/react-collapsible@1.1.20
+2026-12-30T18:53:31.146Z	+ @radix-ui/react-context-menu@2.3.7
+2026-12-30T18:53:31.146Z	+ @radix-ui/react-dialog@1.1.23
+2026-12-30T18:53:31.147Z	+ @radix-ui/react-dropdown-menu@2.1.24
+2026-12-30T18:53:31.147Z	+ @radix-ui/react-hover-card@1.1.23
+2026-12-30T18:53:31.147Z	+ @radix-ui/react-label@2.1.15
+2026-12-30T18:53:31.147Z	+ @radix-ui/react-menubar@1.1.24
+2026-12-30T18:53:31.147Z	+ @radix-ui/react-navigation-menu@1.2.22
+2026-12-30T18:53:31.147Z	+ @radix-ui/react-popover@1.1.23
+2026-12-30T18:53:31.148Z	+ @radix-ui/react-progress@1.1.16
+2026-12-30T18:53:31.148Z	+ @radix-ui/react-radio-group@1.4.7
+2026-12-30T18:53:31.148Z	+ @radix-ui/react-scroll-area@1.2.18
+2026-12-30T18:53:31.148Z	+ @radix-ui/react-select@2.3.7
+2026-12-30T18:53:31.148Z	+ @radix-ui/react-separator@1.1.15
+2026-12-30T18:53:31.152Z	+ @radix-ui/react-slider@1.4.7
+2026-12-30T18:53:31.152Z	+ @radix-ui/react-slot@1.3.3
+2026-12-30T18:53:31.152Z	+ @radix-ui/react-switch@1.3.7
+2026-12-30T18:53:31.153Z	+ @radix-ui/react-tabs@1.1.21
+2026-12-30T18:53:31.153Z	+ @radix-ui/react-toggle@1.1.18
+2026-12-30T18:53:31.153Z	+ @radix-ui/react-toggle-group@1.1.19
+2026-12-30T18:53:31.153Z	+ @radix-ui/react-tooltip@1.2.16
+2026-12-30T18:53:31.153Z	+ @supabase/supabase-js@2.111.0
+2026-12-30T18:53:31.153Z	+ @tailwindcss/vite@4.3.3
+2026-12-30T18:53:31.154Z	+ @tanstack/react-query@5.101.4
+2026-12-30T18:53:31.154Z	+ @tanstack/react-router@1.170.18
+2026-12-30T18:53:31.154Z	+ @tanstack/react-start@1.168.32
+2026-12-30T18:53:31.154Z	+ @tanstack/router-plugin@1.168.23
+2026-12-30T18:53:31.154Z	+ class-variance-authority@0.7.1
+2026-12-30T18:53:31.155Z	+ clsx@2.1.1
+2026-12-30T18:53:31.155Z	+ cmdk@1.1.1
+2026-12-30T18:53:31.155Z	+ date-fns@4.4.0
+2026-12-30T18:53:31.155Z	+ embla-carousel-react@8.6.0
+2026-12-30T18:53:31.155Z	+ input-otp@1.4.2
+2026-12-30T18:53:31.155Z	+ lucide-react@0.575.0
+2026-12-30T18:53:31.156Z	+ react@19.2.8
+2026-12-30T18:53:31.156Z	+ react-day-picker@9.14.0
+2026-12-30T18:53:31.156Z	+ react-dom@19.2.8
+2026-12-30T18:53:31.156Z	+ react-hook-form@7.83.0
+2026-12-30T18:53:31.156Z	+ react-resizable-panels@4.12.2
+2026-12-30T18:53:31.156Z	+ recharts@2.15.4
+2026-12-30T18:53:31.156Z	+ sonner@2.0.7
+2026-12-30T18:53:31.156Z	+ tailwind-merge@3.6.0
+2026-12-30T18:53:31.157Z	+ tailwindcss@4.3.3
+2026-12-30T18:53:31.157Z	+ tw-animate-css@1.4.0
+2026-12-30T18:53:31.157Z	+ vaul@1.1.2
+2026-12-30T18:53:31.157Z	+ vite-tsconfig-paths@6.1.1
+2026-12-30T18:53:31.157Z	+ zod@4.4.3
+2026-12-30T18:53:31.157Z	
+2026-12-30T18:53:31.157Z	451 packages installed [6.52s]
+2026-12-30T18:53:31.253Z	Executing user build command: bun run build
+2026-12-30T18:53:31.350Z	$ vite build
+2026-12-30T18:53:33.257Z	The plugin "vite-tsconfig-paths" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.
+2026-12-30T18:53:33.913Z	vite v8.1.5 building client environment for production...
+2026-12-30T18:53:38.260Z	
+transforming...✓ 2278 modules transformed.
+2026-12-30T18:53:38.562Z	rendering chunks...
+2026-12-30T18:53:38.848Z	computing gzip size...
+2026-12-30T18:53:38.870Z	.output/public/assets/styles-jzzLwIkP.css               118.93 kB │ gzip:  20.38 kB
+2026-12-30T18:53:38.870Z	.output/public/assets/auth-middleware-CyfkJ6c7.js         0.07 kB │ gzip:   0.09 kB
+2026-12-30T18:53:38.871Z	.output/public/assets/minus-BC0ITFvy.js                   0.10 kB │ gzip:   0.12 kB
+2026-12-30T18:53:38.871Z	.output/public/assets/check-DucCyxHj.js                   0.11 kB │ gzip:   0.13 kB
+2026-12-30T18:53:38.871Z	.output/public/assets/plus-BLjv7cIF.js                    0.14 kB │ gzip:   0.14 kB
+2026-12-30T18:53:38.871Z	.output/public/assets/arrow-left-EFCktm0M.js              0.15 kB │ gzip:   0.15 kB
+2026-12-30T18:53:38.871Z	.output/public/assets/category._slug-C_EHMukc.js          0.17 kB │ gzip:   0.16 kB
+2026-12-30T18:53:38.871Z	.output/public/assets/product._slug-C_EHMukc.js           0.17 kB │ gzip:   0.16 kB
+2026-12-30T18:53:38.872Z	.output/public/assets/useRouter-NaLgmMEv.js               0.19 kB │ gzip:   0.16 kB
+2026-12-30T18:53:38.872Z	.output/public/assets/download-Bcu7arUT.js                0.22 kB │ gzip:   0.18 kB
+2026-12-30T18:53:38.872Z	.output/public/assets/shield-DVfVdmg5.js                  0.26 kB │ gzip:   0.21 kB
+2026-12-30T18:53:38.872Z	.output/public/assets/format-Dvp-rmQl.js                  0.27 kB │ gzip:   0.21 kB
+2026-12-30T18:53:38.872Z	.output/public/assets/wallet-gaJG2vgz.js                  0.27 kB │ gzip:   0.19 kB
+2026-12-30T18:53:38.872Z	.output/public/assets/product._slug-NeGxCAaY.js           0.30 kB │ gzip:   0.22 kB
+2026-12-30T18:53:38.873Z	.output/public/assets/printer-vVT1fUz6.js                 0.30 kB │ gzip:   0.22 kB
+2026-12-30T18:53:38.873Z	.output/public/assets/shield-check-_Kd0S1EQ.js            0.30 kB │ gzip:   0.24 kB
+2026-12-30T18:53:38.881Z	.output/public/assets/refresh-cw-Bha5umKE.js              0.31 kB │ gzip:   0.22 kB
+2026-12-30T18:53:38.881Z	.output/public/assets/image-CCl9ztzJ.js                   0.31 kB │ gzip:   0.23 kB
+2026-12-30T18:53:38.881Z	.output/public/assets/trash-2-ovpH8i0b.js                 0.31 kB │ gzip:   0.20 kB
+2026-12-30T18:53:38.881Z	.output/public/assets/shopping-bag-BkXoX5rU.js            0.32 kB │ gzip:   0.23 kB
+2026-12-30T18:53:38.882Z	.output/public/assets/package-Cxhspy4v.js                 0.36 kB │ gzip:   0.24 kB
+2026-12-30T18:53:38.882Z	.output/public/assets/truck-D4EJ5k6Y.js                   0.39 kB │ gzip:   0.26 kB
+2026-12-30T18:53:38.882Z	.output/public/assets/category._slug-CJXiqTLr.js          0.40 kB │ gzip:   0.27 kB
+2026-12-30T18:53:38.882Z	.output/public/assets/af-logo.jpeg.asset-DDf_UbSl.js      0.41 kB │ gzip:   0.24 kB
+2026-12-30T18:53:38.882Z	.output/public/assets/use-orders-realtime-DQkWSagN.js     0.56 kB │ gzip:   0.37 kB
+2026-12-30T18:53:38.882Z	.output/public/assets/menu-CK7Dn-Ev.js                    0.58 kB │ gzip:   0.31 kB
+2026-12-30T18:53:38.882Z	.output/public/assets/shop.functions-hXK-22_8.js          0.65 kB │ gzip:   0.40 kB
+2026-12-30T18:53:38.883Z	.output/public/assets/bd-time-D6V5B7-d.js                 0.67 kB │ gzip:   0.33 kB
+2026-12-30T18:53:38.883Z	.output/public/assets/useMatch-D0-_IIk3.js                0.72 kB │ gzip:   0.43 kB
+2026-12-30T18:53:38.883Z	.output/public/assets/sort-DttbzGJz.js                    0.79 kB │ gzip:   0.42 kB
+2026-12-30T18:53:38.883Z	.output/public/assets/jsx-runtime-DGeXAQPT.js             0.93 kB │ gzip:   0.55 kB
+2026-12-30T18:53:38.883Z	.output/public/assets/invoice._id-B5-KtvrS.js             1.14 kB │ gzip:   0.68 kB
+2026-12-30T18:53:38.883Z	.output/public/assets/about-C8GaTrji.js                   1.36 kB │ gzip:   0.66 kB
+2026-12-30T18:53:38.883Z	.output/public/assets/admin.invoice._id-C6GW921R.js       1.41 kB │ gzip:   0.81 kB
+2026-12-30T18:53:38.883Z	.output/public/assets/shop-types-CbbJ-Jkc.js              1.46 kB │ gzip:   0.80 kB
+2026-12-30T18:53:38.884Z	.output/public/assets/login-BAX3yGoD.js                   1.61 kB │ gzip:   0.73 kB
+2026-12-30T18:53:38.884Z	.output/public/assets/gtm-CwM0Ki9p.js                     1.84 kB │ gzip:   0.84 kB
+2026-12-30T18:53:38.884Z	.output/public/assets/pixel-BeimbQDJ.js                   2.08 kB │ gzip:   0.92 kB
+2026-12-30T18:53:38.884Z	.output/public/assets/tiktok-pixel-gyEGKlsU.js            2.40 kB │ gzip:   0.99 kB
+2026-12-30T18:53:38.884Z	.output/public/assets/sizes-BX8s5-De.js                   2.62 kB │ gzip:   1.04 kB
+2026-12-30T18:53:38.901Z	.output/public/assets/auth.callback-fFy_D_52.js           2.65 kB │ gzip:   1.34 kB
+2026-12-30T18:53:38.902Z	.output/public/assets/TrackingParts-dH9kXctC.js           2.74 kB │ gzip:   1.20 kB
+2026-12-30T18:53:38.913Z	.output/public/assets/admin.functions-Bdz5Ahuc.js         2.99 kB │ gzip:   1.23 kB
+2026-12-30T18:53:38.914Z	.output/public/assets/admin.customers-B4o8lMxj.js         3.13 kB │ gzip:   1.33 kB
+2026-12-30T18:53:38.914Z	.output/public/assets/ImageUploader-BA2m6YAX.js           3.27 kB │ gzip:   1.68 kB
+2026-12-30T18:53:38.914Z	.output/public/assets/admin.settings-BUY2-cuV.js          3.50 kB │ gzip:   1.24 kB
+2026-12-30T18:53:38.914Z	.output/public/assets/return-policy-Dr71NwG_.js           3.90 kB │ gzip:   1.39 kB
+2026-12-30T18:53:38.915Z	.output/public/assets/terms-dAio4d2e.js                   4.03 kB │ gzip:   1.42 kB
+2026-12-30T18:53:38.915Z	.output/public/assets/admin.banners-uknHBJpR.js           4.04 kB │ gzip:   1.57 kB
+2026-12-30T18:53:38.915Z	.output/public/assets/contact--aHlfgwZ.js                 4.24 kB │ gzip:   1.12 kB
+2026-12-30T18:53:38.916Z	.output/public/assets/admin.inventory-Chfv0TV3.js         4.46 kB │ gzip:   1.78 kB
+2026-12-30T18:53:38.916Z	.output/public/assets/privacy-4T6QHywD.js                 4.59 kB │ gzip:   1.53 kB
+2026-12-30T18:53:38.921Z	.output/public/assets/cod-CeiBVgHT.js                     4.78 kB │ gzip:   2.15 kB
+2026-12-30T18:53:38.921Z	.output/public/assets/admin.coupons-DYhDGpYN.js           5.01 kB │ gzip:   1.72 kB
+2026-12-30T18:53:38.922Z	.output/public/assets/admin.products.index-BZN9lwWd.js    5.26 kB │ gzip:   2.03 kB
+2026-12-30T18:53:38.933Z	.output/public/assets/ProductCard-njrRplGe.js             6.03 kB │ gzip:   2.09 kB
+2026-12-30T18:53:38.934Z	.output/public/assets/cart-CAPK5Sq1.js                    6.18 kB │ gzip:   1.81 kB
+2026-12-30T18:53:38.935Z	.output/public/assets/admin.content-BVDVz1vp.js           6.19 kB │ gzip:   2.09 kB
+2026-12-30T18:53:38.935Z	.output/public/assets/category._slug-BTxca7Sk.js          6.37 kB │ gzip:   2.45 kB
+2026-12-30T18:53:38.947Z	.output/public/assets/admin.reports-CJ93DSoV.js           6.65 kB │ gzip:   2.50 kB
+2026-12-30T18:53:38.948Z	.output/public/assets/admin.facebook-pixel-UTHX-YT1.js    7.01 kB │ gzip:   2.72 kB
+2026-12-30T18:53:38.952Z	.output/public/assets/InvoiceDocument-C8VQhcKe.js         7.30 kB │ gzip:   2.21 kB
+2026-12-30T18:53:38.952Z	.output/public/assets/routes-2DrgMlgo.js                  7.57 kB │ gzip:   2.62 kB
+2026-12-30T18:53:38.952Z	.output/public/assets/thank-you-DLLOiPTN.js               7.61 kB │ gzip:   2.51 kB
+2026-12-30T18:53:38.952Z	.output/public/assets/admin.gtm-VC79nUGR.js               8.09 kB │ gzip:   2.97 kB
+2026-12-30T18:53:38.953Z	.output/public/assets/admin.users-BKiTFqy3.js             8.38 kB │ gzip:   2.98 kB
+2026-12-30T18:53:38.957Z	.output/public/assets/admin.tiktok-pixel-esKMAfWR.js      8.51 kB │ gzip:   3.15 kB
+2026-12-30T18:53:38.957Z	.output/public/assets/shop-CSt_fRpF.js                    8.55 kB │ gzip:   2.91 kB
+2026-12-30T18:53:38.957Z	.output/public/assets/admin.categories-oLoCA7Ej.js        8.79 kB │ gzip:   3.08 kB
+2026-12-30T18:53:38.958Z	.output/public/assets/admin.products._id-BsH0sND8.js     10.02 kB │ gzip:   3.42 kB
+2026-12-30T18:53:38.958Z	.output/public/assets/admin.index-FCdWfC0W.js            10.15 kB │ gzip:   2.95 kB
+2026-12-30T18:53:38.958Z	.output/public/assets/checkout-BCEadfLs.js               11.02 kB │ gzip:   3.53 kB
+2026-12-30T18:53:38.958Z	.output/public/assets/admin.orders._id-J01IYgN-.js       12.65 kB │ gzip:   3.72 kB
+2026-12-30T18:53:38.958Z	.output/public/assets/admin.orders.index-BAJMSwUz.js     13.76 kB │ gzip:   4.55 kB
+2026-12-30T18:53:38.959Z	.output/public/assets/product._slug-D_9QXgPc.js          14.39 kB │ gzip:   4.32 kB
+2026-12-30T18:53:38.959Z	.output/public/assets/Footer-DbDLrViT.js                 17.92 kB │ gzip:   4.52 kB
+2026-12-30T18:53:38.959Z	.output/public/assets/admin-BC25M6_6.js                  19.53 kB │ gzip:   6.33 kB
+2026-12-30T18:53:38.959Z	.output/public/assets/useQuery-DHCgW4L8.js               23.84 kB │ gzip:   7.90 kB
+2026-12-30T18:53:38.959Z	.output/public/assets/link-CDLq78d8.js                   26.76 kB │ gzip:   9.83 kB
+2026-12-30T18:53:38.959Z	.output/public/assets/i18n-nJpjRWHm.js                   41.07 kB │ gzip:  10.35 kB
+2026-12-30T18:53:38.960Z	.output/public/assets/createServerFn-4UVLnr98.js         44.15 kB │ gzip:  14.57 kB
+2026-12-30T18:53:38.960Z	.output/public/assets/products-CarI08K1.js              294.71 kB │ gzip:  17.68 kB
+2026-12-30T18:53:38.960Z	.output/public/assets/index-B_ndoUwp.js                 571.46 kB │ gzip: 164.75 kB
+2026-12-30T18:53:38.960Z	
+2026-12-30T18:53:38.961Z	✓ built in 4.96s
+2026-12-30T18:53:38.961Z	[plugin builtin:vite-reporter] 
+2026-12-30T18:53:38.961Z	(!) Some chunks are larger than 500 kB after minification. Consider:
+2026-12-30T18:53:38.962Z	- Using dynamic import() to code-split the application
+2026-12-30T18:53:38.965Z	- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+2026-12-30T18:53:38.965Z	- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+2026-12-30T18:53:38.977Z	vite v8.1.5 building ssr environment for production...
+2026-12-30T18:53:42.827Z	
+transforming...✓ 350 modules transformed.
+2026-12-30T18:53:42.914Z	rendering chunks...
+2026-12-30T18:53:42.972Z	computing gzip size...
+2026-12-30T18:53:42.983Z	node_modules/.nitro/vite/services/ssr/assets/styles-jzzLwIkP.css                                118.93 kB │ gzip: 20.38 kB
+2026-12-30T18:53:42.983Z	node_modules/.nitro/vite/services/ssr/assets/empty-plugin-adapters-D9UWiqvJ.js                    0.22 kB │ gzip:  0.16 kB
+2026-12-30T18:53:42.984Z	node_modules/.nitro/vite/services/ssr/assets/contact-BtaLIWsp.js                                  0.23 kB │ gzip:  0.18 kB
+2026-12-30T18:53:42.984Z	node_modules/.nitro/vite/services/ssr/assets/product._slug-HXzatql9.js                            0.29 kB │ gzip:  0.23 kB
+2026-12-30T18:53:42.984Z	node_modules/.nitro/vite/services/ssr/assets/category._slug-jFtObFgA.js                           0.30 kB │ gzip:  0.23 kB
+2026-12-30T18:53:42.984Z	node_modules/.nitro/vite/services/ssr/assets/admin.orders._id-ClQ3F4iO.js                         0.35 kB │ gzip:  0.23 kB
+2026-12-30T18:53:42.985Z	node_modules/.nitro/vite/services/ssr/assets/rolldown-runtime-D7D4PA-g.js                         0.36 kB │ gzip:  0.25 kB
+2026-12-30T18:53:42.985Z	node_modules/.nitro/vite/services/ssr/assets/admin.products._id-CMWIgS43.js                       0.36 kB │ gzip:  0.23 kB
+2026-12-30T18:53:42.986Z	node_modules/.nitro/vite/services/ssr/assets/JsonLd-BCof-Slr.js                                   0.38 kB │ gzip:  0.30 kB
+2026-12-30T18:53:42.986Z	node_modules/.nitro/vite/services/ssr/assets/createServerRpc-B90ckaqP.js                          0.40 kB │ gzip:  0.27 kB
+2026-12-30T18:53:42.986Z	node_modules/.nitro/vite/services/ssr/assets/admin.invoice._id-CYPBP3-g.js                        0.45 kB │ gzip:  0.28 kB
+2026-12-30T18:53:42.986Z	node_modules/.nitro/vite/services/ssr/assets/af-logo.jpeg.asset-D8MduhMX.js                       0.50 kB │ gzip:  0.29 kB
+2026-12-30T18:53:42.986Z	node_modules/.nitro/vite/services/ssr/assets/af-cover.jpeg.asset-BySMEuYu.js                      0.51 kB │ gzip:  0.29 kB
+2026-12-30T18:53:42.987Z	node_modules/.nitro/vite/services/ssr/assets/product._slug-B2bRRkJC.js                            0.53 kB │ gzip:  0.31 kB
+2026-12-30T18:53:42.987Z	node_modules/.nitro/vite/services/ssr/assets/createSsrRpc-tcsgpIrN.js                             0.60 kB │ gzip:  0.37 kB
+2026-12-30T18:53:42.987Z	node_modules/.nitro/vite/services/ssr/assets/image-hSWBwxoU.js                                    0.64 kB │ gzip:  0.42 kB
+2026-12-30T18:53:42.987Z	node_modules/.nitro/vite/services/ssr/assets/category._slug-D1iAZ_WT.js                           0.65 kB │ gzip:  0.37 kB
+2026-12-30T18:53:42.987Z	node_modules/.nitro/vite/services/ssr/assets/format-kuxjq9l7.js                                   0.68 kB │ gzip:  0.40 kB
+2026-12-30T18:53:42.987Z	node_modules/.nitro/vite/services/ssr/assets/createMiddleware-B_4t7rW1.js                         0.83 kB │ gzip:  0.32 kB
+2026-12-30T18:53:42.987Z	node_modules/.nitro/vite/services/ssr/assets/invoice._id-DM87Cp1M.js                              0.89 kB │ gzip:  0.41 kB
+2026-12-30T18:53:42.988Z	node_modules/.nitro/vite/services/ssr/assets/cod-BdJV_G7A.js                                      0.92 kB │ gzip:  0.47 kB
+2026-12-30T18:53:42.988Z	node_modules/.nitro/vite/services/ssr/assets/use-orders-realtime-CMSCZ3wh.js                      1.02 kB │ gzip:  0.55 kB
+2026-12-30T18:53:42.989Z	node_modules/.nitro/vite/services/ssr/assets/sort-DSFAcDtH.js                                     1.19 kB │ gzip:  0.56 kB
+2026-12-30T18:53:42.989Z	node_modules/.nitro/vite/services/ssr/assets/shop-CZqRQ5bn.js                                     1.28 kB │ gzip:  0.75 kB
+2026-12-30T18:53:42.989Z	node_modules/.nitro/vite/services/ssr/assets/thank-you-DhopyTSf.js                                1.42 kB │ gzip:  0.72 kB
+2026-12-30T18:53:42.990Z	node_modules/.nitro/vite/services/ssr/assets/bd-time-0DiJR49m.js                                  1.54 kB │ gzip:  0.59 kB
+2026-12-30T18:53:42.990Z	node_modules/.nitro/vite/services/ssr/assets/invoice._id-CDFOoqAB.js                              1.66 kB │ gzip:  0.82 kB
+2026-12-30T18:53:42.990Z	node_modules/.nitro/vite/services/ssr/assets/client.server-B2xZeku-.js                            1.87 kB │ gzip:  0.83 kB
+2026-12-30T18:53:42.990Z	node_modules/.nitro/vite/services/ssr/assets/category._slug-4tzym_wt.js                           1.92 kB │ gzip:  0.89 kB
+2026-12-30T18:53:42.990Z	node_modules/.nitro/vite/services/ssr/assets/admin.invoice._id-DurplKff.js                        1.95 kB │ gzip:  0.91 kB
+2026-12-30T18:53:42.990Z	node_modules/.nitro/vite/services/ssr/assets/client-L0LsvNvM.js                                   2.10 kB │ gzip:  0.84 kB
+2026-12-30T18:53:42.990Z	node_modules/.nitro/vite/services/ssr/assets/about-CLI3-c72.js                                    2.14 kB │ gzip:  0.85 kB
+2026-12-30T18:53:42.995Z	node_modules/.nitro/vite/services/ssr/assets/shop-types-4-Zhedo0.js                               2.21 kB │ gzip:  1.06 kB
+2026-12-30T18:53:42.996Z	node_modules/.nitro/vite/services/ssr/assets/product._slug-BTKgVu0W.js                            2.36 kB │ gzip:  1.04 kB
+2026-12-30T18:53:42.996Z	node_modules/.nitro/vite/services/ssr/assets/createCsrfMiddleware-jzif2P7h.js                     2.45 kB │ gzip:  0.86 kB
+2026-12-30T18:53:42.996Z	node_modules/.nitro/vite/services/ssr/assets/login-BhTdVYDU.js                                    2.52 kB │ gzip:  0.91 kB
+2026-12-30T18:53:42.996Z	node_modules/.nitro/vite/services/ssr/assets/worker-runtime-9Ta93Wdd.js                           2.59 kB │ gzip:  1.12 kB
+2026-12-30T18:53:42.996Z	node_modules/.nitro/vite/services/ssr/assets/description-bY7i9boY.js                              2.64 kB │ gzip:  1.13 kB
+2026-12-30T18:53:42.996Z	node_modules/.nitro/vite/services/ssr/assets/start-KIVI8qEX.js                                    2.76 kB │ gzip:  1.13 kB
+2026-12-30T18:53:42.996Z	node_modules/.nitro/vite/services/ssr/assets/server-DFfUyyOm.js                                   2.82 kB │ gzip:  1.02 kB
+2026-12-30T18:53:42.996Z	node_modules/.nitro/vite/services/ssr/assets/gtm-Br6rRXBS.js                                      3.16 kB │ gzip:  1.29 kB
+2026-12-30T18:53:42.996Z	node_modules/.nitro/vite/services/ssr/assets/tracking.functions-C6_8Mbgn.js                       3.52 kB │ gzip:  1.53 kB
+2026-12-30T18:53:42.997Z	node_modules/.nitro/vite/services/ssr/assets/admin-authorization.server-DvlfyfHt.js               3.55 kB │ gzip:  1.51 kB
+2026-12-30T18:53:42.997Z	node_modules/.nitro/vite/services/ssr/assets/auth-middleware-CGl4UiPf.js                          3.55 kB │ gzip:  1.52 kB
+2026-12-30T18:53:42.997Z	node_modules/.nitro/vite/services/ssr/assets/steadfast.server-B_wbkyik.js                         4.10 kB │ gzip:  1.76 kB
+2026-12-30T18:53:42.997Z	node_modules/.nitro/vite/services/ssr/assets/auth.callback-Bw0-gNbZ.js                            4.16 kB │ gzip:  1.61 kB
+2026-12-30T18:53:42.997Z	node_modules/.nitro/vite/services/ssr/assets/sizes-BDOYUyMc.js                                    4.54 kB │ gzip:  1.63 kB
+2026-12-30T18:53:42.997Z	node_modules/.nitro/vite/services/ssr/assets/admin.customers-B4gDHf5U.js                          4.66 kB │ gzip:  1.60 kB
+2026-12-30T18:53:42.997Z	node_modules/.nitro/vite/services/ssr/assets/category-view-CZ6gfR35.js                            4.84 kB │ gzip:  1.12 kB
+2026-12-30T18:53:42.997Z	node_modules/.nitro/vite/services/ssr/assets/admin-categories.functions-DXmyhZYX.js               5.02 kB │ gzip:  1.81 kB
+2026-12-30T18:53:42.997Z	node_modules/.nitro/vite/services/ssr/assets/attribution-CYHalDlJ.js                              5.11 kB │ gzip:  2.19 kB
+2026-12-30T18:53:42.997Z	node_modules/.nitro/vite/services/ssr/assets/return-policy-yUjmX_BG.js                            5.15 kB │ gzip:  1.61 kB
+2026-12-30T18:53:42.997Z	node_modules/.nitro/vite/services/ssr/assets/ImageUploader-de67C78Q.js                            5.15 kB │ gzip:  2.17 kB
+2026-12-30T18:53:42.997Z	node_modules/.nitro/vite/services/ssr/assets/terms-YsoLrgoS.js                                    5.18 kB │ gzip:  1.61 kB
+2026-12-30T18:53:42.998Z	node_modules/.nitro/vite/services/ssr/assets/pixel-Dy0pbQPD.js                                    5.20 kB │ gzip:  2.06 kB
+2026-12-30T18:53:42.998Z	node_modules/.nitro/vite/services/ssr/assets/TrackingParts-Da11-NdT.js                            5.23 kB │ gzip:  1.96 kB
+2026-12-30T18:53:42.998Z	node_modules/.nitro/vite/services/ssr/assets/admin.settings-DMQxt62k.js                           5.49 kB │ gzip:  1.50 kB
+2026-12-30T18:53:42.998Z	node_modules/.nitro/vite/services/ssr/assets/tiktok-pixel-CcRnwi2U.js                             5.55 kB │ gzip:  2.11 kB
+2026-12-30T18:53:42.998Z	node_modules/.nitro/vite/services/ssr/assets/shop.functions-DfSd-RGw.js                           5.83 kB │ gzip:  2.51 kB
+2026-12-30T18:53:42.998Z	node_modules/.nitro/vite/services/ssr/assets/privacy-7BljTPl0.js                                  5.85 kB │ gzip:  1.75 kB
+2026-12-30T18:53:42.998Z	node_modules/.nitro/vite/services/ssr/assets/server-tracking.server-BbaILtBA.js                   6.14 kB │ gzip:  2.53 kB
+2026-12-30T18:53:42.998Z	node_modules/.nitro/vite/services/ssr/assets/contact-7Den_6bm.js                                  6.20 kB │ gzip:  1.39 kB
+2026-12-30T18:53:42.998Z	node_modules/.nitro/vite/services/ssr/assets/shop.server-CC8jilmZ.js                              6.24 kB │ gzip:  2.66 kB
+2026-12-30T18:53:42.998Z	node_modules/.nitro/vite/services/ssr/assets/admin.banners-jb3va0lv.js                            6.30 kB │ gzip:  1.94 kB
+2026-12-30T18:53:42.998Z	node_modules/.nitro/vite/services/ssr/assets/super-admin-sql-B95sjB0b.js                          6.59 kB │ gzip:  1.77 kB
+2026-12-30T18:53:42.998Z	node_modules/.nitro/vite/services/ssr/assets/admin.inventory-CGqd0enm.js                          6.65 kB │ gzip:  2.06 kB
+2026-12-30T18:53:42.998Z	node_modules/.nitro/vite/services/ssr/assets/order-source-CoW5vS4v.js                             6.81 kB │ gzip:  2.62 kB
+2026-12-30T18:53:42.998Z	node_modules/.nitro/vite/services/ssr/assets/admin.products.index-CQ_Qckbz.js                     7.42 kB │ gzip:  2.24 kB
+2026-12-30T18:53:42.998Z	node_modules/.nitro/vite/services/ssr/assets/__23tanstack-start-server-fn-resolver-BAuhinv7.js    7.68 kB │ gzip:  2.26 kB
+2026-12-30T18:53:42.998Z	node_modules/.nitro/vite/services/ssr/assets/admin.coupons-B5VWolxH.js                            7.96 kB │ gzip:  2.11 kB
+2026-12-30T18:53:42.998Z	node_modules/.nitro/vite/services/ssr/assets/SourceBadge-DYIzRNdZ.js                              8.06 kB │ gzip:  3.09 kB
+2026-12-30T18:53:42.998Z	node_modules/.nitro/vite/services/ssr/assets/admin.users-ChrGTM3_.js                              8.35 kB │ gzip:  2.27 kB
+2026-12-30T18:53:42.999Z	node_modules/.nitro/vite/services/ssr/assets/admin.functions-CiucLyXz.js                          8.86 kB │ gzip:  2.90 kB
+2026-12-30T18:53:42.999Z	node_modules/.nitro/vite/services/ssr/assets/courier.functions-BkRG4rHD.js                        9.10 kB │ gzip:  2.84 kB
+2026-12-30T18:53:42.999Z	node_modules/.nitro/vite/services/ssr/assets/ProductCard-Dw1tMUYu.js                              9.28 kB │ gzip:  2.89 kB
+2026-12-30T18:53:42.999Z	node_modules/.nitro/vite/services/ssr/assets/cart-DJ-EHIJa.js                                     9.56 kB │ gzip:  2.27 kB
+2026-12-30T18:53:42.999Z	node_modules/.nitro/vite/services/ssr/assets/admin.reports-SCLb_Q2B.js                            9.56 kB │ gzip:  3.00 kB
+2026-12-30T18:53:42.999Z	node_modules/.nitro/vite/services/ssr/assets/category._slug-ESA-whgZ.js                           9.60 kB │ gzip:  3.04 kB
+2026-12-30T18:53:42.999Z	node_modules/.nitro/vite/services/ssr/assets/admin.facebook-pixel-mA0tA89v.js                     9.74 kB │ gzip:  3.18 kB
+2026-12-30T18:53:43.000Z	node_modules/.nitro/vite/services/ssr/assets/createServerFn-CIHAFgYl.js                           9.82 kB │ gzip:  2.99 kB
+2026-12-30T18:53:43.000Z	node_modules/.nitro/vite/services/ssr/assets/admin.content-eCKPQeKc.js                            9.90 kB │ gzip:  2.49 kB
+2026-12-30T18:53:43.000Z	node_modules/.nitro/vite/services/ssr/assets/routes-Aj7irh1n.js                                  10.50 kB │ gzip:  3.08 kB
+2026-12-30T18:53:43.000Z	node_modules/.nitro/vite/services/ssr/assets/_tanstack-start-manifest_v-sPZCesAe.js              10.85 kB │ gzip:  2.08 kB
+2026-12-30T18:53:43.001Z	node_modules/.nitro/vite/services/ssr/assets/sitemap-D33pZwOd.js                                 10.89 kB │ gzip:  3.88 kB
+2026-12-30T18:53:43.002Z	node_modules/.nitro/vite/services/ssr/assets/admin.gtm-DDozhgg9.js                               11.21 kB │ gzip:  3.47 kB
+2026-12-30T18:53:43.002Z	node_modules/.nitro/vite/services/ssr/assets/InvoiceDocument-BJoO400W.js                         11.38 kB │ gzip:  2.79 kB
+2026-12-30T18:53:43.002Z	node_modules/.nitro/vite/services/ssr/assets/admin.tiktok-pixel-BED8H2kR.js                      11.47 kB │ gzip:  3.61 kB
+2026-12-30T18:53:43.003Z	node_modules/.nitro/vite/services/ssr/assets/thank-you-BayUzx5b.js                               12.02 kB │ gzip:  3.23 kB
+2026-12-30T18:53:43.003Z	node_modules/.nitro/vite/services/ssr/assets/shop-CzQsMnZ9.js                                    12.20 kB │ gzip:  3.35 kB
+2026-12-30T18:53:43.003Z	node_modules/.nitro/vite/services/ssr/assets/admin.index-DdN8V6oG.js                             14.10 kB │ gzip:  3.32 kB
+2026-12-30T18:53:43.003Z	node_modules/.nitro/vite/services/ssr/assets/admin-Ruh7jrIg.js                                   14.47 kB │ gzip:  4.21 kB
+2026-12-30T18:53:43.003Z	node_modules/.nitro/vite/services/ssr/assets/admin.categories-BSyWSveB.js                        15.20 kB │ gzip:  4.34 kB
+2026-12-30T18:53:43.003Z	node_modules/.nitro/vite/services/ssr/assets/admin.products._id-Ztp5syrI.js                      15.41 kB │ gzip:  4.09 kB
+2026-12-30T18:53:43.003Z	node_modules/.nitro/vite/services/ssr/assets/checkout-BDgfkHrV.js                                19.39 kB │ gzip:  4.78 kB
+2026-12-30T18:53:43.003Z	node_modules/.nitro/vite/services/ssr/assets/admin.orders._id-Cq325SSu.js                        20.03 kB │ gzip:  4.60 kB
+2026-12-30T18:53:43.003Z	node_modules/.nitro/vite/services/ssr/assets/admin.orders.index-CiOVbnmf.js                      21.27 kB │ gzip:  5.81 kB
+2026-12-30T18:53:43.003Z	node_modules/.nitro/vite/services/ssr/assets/product._slug-mhUjZn5U.js                           21.32 kB │ gzip:  5.06 kB
+2026-12-30T18:53:43.003Z	node_modules/.nitro/vite/services/ssr/assets/shop.functions-skIhzWgx.js                          21.68 kB │ gzip:  6.72 kB
+2026-12-30T18:53:43.003Z	node_modules/.nitro/vite/services/ssr/assets/Footer-BRQIY_PV.js                                  23.16 kB │ gzip:  4.43 kB
+2026-12-30T18:53:43.003Z	node_modules/.nitro/vite/services/ssr/index.js                                                   24.66 kB │ gzip:  8.45 kB
+2026-12-30T18:53:43.003Z	node_modules/.nitro/vite/services/ssr/assets/admin.functions-Dk6z2VMr.js                         27.24 kB │ gzip:  6.24 kB
+2026-12-30T18:53:43.003Z	node_modules/.nitro/vite/services/ssr/assets/router-BhEWMAdv.js                                  45.65 kB │ gzip: 11.89 kB
+2026-12-30T18:53:43.003Z	node_modules/.nitro/vite/services/ssr/assets/server-D0PX4cjq.js                                  50.92 kB │ gzip: 13.14 kB
+2026-12-30T18:53:43.005Z	node_modules/.nitro/vite/services/ssr/assets/i18n-Ccr4EV_j.js                                    59.78 kB │ gzip: 12.00 kB
+2026-12-30T18:53:43.005Z	node_modules/.nitro/vite/services/ssr/assets/products-BcY-lmeU.js                               324.08 kB │ gzip: 20.41 kB
+2026-12-30T18:53:43.005Z	
+2026-12-30T18:53:43.005Z	✓ built in 4.01s
+2026-12-30T18:53:43.005Z	[start] [nitro] Building [Nitro] (preset: `node-server`, compatibility: `2026-12-30`)
+2026-12-30T18:53:43.005Z	[success] [nitro] Generated public .output/public
+2026-12-30T18:53:43.005Z	vite v8.1.5 building nitro environment for production...
+2026-12-30T18:53:43.006Z	[PLUGIN_TIMINGS] Your build spent significant time in plugins. Here is a breakdown:
+2026-12-30T18:53:43.006Z	  - vite-tsconfig-paths (35%)
+2026-12-30T18:53:43.006Z	  - tanstack-start-core:import-protection (32%)
+2026-12-30T18:53:43.006Z	  - tanstack-start-core:import-protection-transform-cache (16%)
+2026-12-30T18:53:43.006Z	  - tanstack-router:code-splitter:compile-reference-file (7%)
+2026-12-30T18:53:43.006Z	  - tanstack-router:code-splitter:compile-virtual-file (4%)
+2026-12-30T18:53:43.006Z	See https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.
+2026-12-30T18:53:43.006Z	
+2026-12-30T18:53:43.633Z	
+transforming...✓ 2144 modules transformed.
+2026-12-30T18:53:43.831Z	[info] Tracing dependencies:
+2026-12-30T18:53:43.831Z	- `tslib` (2.8.1)
+2026-12-30T18:53:43.835Z	[success] Traced 1 dependencies (4 files) in 114ms.
+2026-12-30T18:53:43.836Z	[info] Ensure your production environment matches the builder OS and architecture (`linux-x64`) to avoid native module issues.
+2026-12-30T18:53:44.102Z	rendering chunks...
+2026-12-30T18:53:44.286Z	computing gzip size...
+2026-12-30T18:53:44.312Z	.output/server/_ssr/empty-plugin-adapters-D9UWiqvJ.mjs               0.23 kB │ gzip:   0.16 kB
+2026-12-30T18:53:44.312Z	.output/server/_ssr/createServerRpc-B90ckaqP.mjs                     0.40 kB │ gzip:   0.27 kB
+2026-12-30T18:53:44.312Z	.output/server/_ssr/rolldown-runtime-D7D4PA-g.mjs                    0.41 kB │ gzip:   0.29 kB
+2026-12-30T18:53:44.313Z	.output/server/_ssr/admin.orders._id-ClQ3F4iO.mjs                    0.43 kB │ gzip:   0.27 kB
+2026-12-30T18:53:44.313Z	.output/server/_ssr/product._slug-HXzatql9.mjs                       0.43 kB │ gzip:   0.29 kB
+2026-12-30T18:53:44.313Z	.output/server/_ssr/category._slug-jFtObFgA.mjs                      0.43 kB │ gzip:   0.29 kB
+2026-12-30T18:53:44.313Z	.output/server/_ssr/admin.products._id-CMWIgS43.mjs                  0.43 kB │ gzip:   0.28 kB
+2026-12-30T18:53:44.313Z	.output/server/_ssr/JsonLd-BCof-Slr.mjs                              0.53 kB │ gzip:   0.38 kB
+2026-12-30T18:53:44.313Z	.output/server/_ssr/admin.invoice._id-CYPBP3-g.mjs                   0.55 kB │ gzip:   0.34 kB
+2026-12-30T18:53:44.313Z	.output/server/_chunks/ssr-renderer.mjs                              0.60 kB │ gzip:   0.36 kB
+2026-12-30T18:53:44.314Z	.output/server/_ssr/createSsrRpc-tcsgpIrN.mjs                        0.61 kB │ gzip:   0.38 kB
+2026-12-30T18:53:44.314Z	.output/server/_ssr/image-hSWBwxoU.mjs                               0.69 kB │ gzip:   0.45 kB
+2026-12-30T18:53:44.314Z	.output/server/_ssr/product._slug-B2bRRkJC.mjs                       0.73 kB │ gzip:   0.39 kB
+2026-12-30T18:53:44.314Z	.output/server/_ssr/format-kuxjq9l7.mjs                              0.73 kB │ gzip:   0.43 kB
+2026-12-30T18:53:44.314Z	.output/server/_ssr/createMiddleware-B_4t7rW1.mjs                    0.83 kB │ gzip:   0.33 kB
+2026-12-30T18:53:44.314Z	.output/server/_ssr/category._slug-D1iAZ_WT.mjs                      0.88 kB │ gzip:   0.44 kB
+2026-12-30T18:53:44.315Z	.output/server/_ssr/invoice._id-DM87Cp1M.mjs                         0.96 kB │ gzip:   0.46 kB
+2026-12-30T18:53:44.315Z	.output/server/_ssr/cod-BdJV_G7A.mjs                                 0.96 kB │ gzip:   0.51 kB
+2026-12-30T18:53:44.315Z	.output/server/_ssr/use-orders-realtime-CMSCZ3wh.mjs                 1.20 kB │ gzip:   0.65 kB
+2026-12-30T18:53:44.315Z	.output/server/_ssr/sort-DSFAcDtH.mjs                                1.23 kB │ gzip:   0.60 kB
+2026-12-30T18:53:44.315Z	.output/server/_ssr/shop-CZqRQ5bn.mjs                                1.35 kB │ gzip:   0.80 kB
+2026-12-30T18:53:44.316Z	.output/server/_ssr/thank-you-DhopyTSf.mjs                           1.52 kB │ gzip:   0.78 kB
+2026-12-30T18:53:44.316Z	.output/server/_runtime.mjs                                          1.54 kB │ gzip:   0.73 kB
+2026-12-30T18:53:44.316Z	.output/server/_ssr/bd-time-0DiJR49m.mjs                             1.58 kB │ gzip:   0.63 kB
+2026-12-30T18:53:44.316Z	.output/server/_ssr/client.server-B2xZeku-.mjs                       1.92 kB │ gzip:   0.87 kB
+2026-12-30T18:53:44.316Z	.output/server/_ssr/invoice._id-CDFOoqAB.mjs                         1.92 kB │ gzip:   0.87 kB
+2026-12-30T18:53:44.317Z	.output/server/_ssr/category._slug-4tzym_wt.mjs                      2.00 kB │ gzip:   0.94 kB
+2026-12-30T18:53:44.317Z	.output/server/_ssr/client-L0LsvNvM.mjs                              2.14 kB │ gzip:   0.88 kB
+2026-12-30T18:53:44.317Z	.output/server/_libs/ufo.mjs                                         2.21 kB │ gzip:   0.72 kB
+2026-12-30T18:53:44.317Z	.output/server/_ssr/admin.invoice._id-DurplKff.mjs                   2.32 kB │ gzip:   1.01 kB
+2026-12-30T18:53:44.317Z	.output/server/_ssr/product._slug-BTKgVu0W.mjs                       2.44 kB │ gzip:   1.09 kB
+2026-12-30T18:53:44.317Z	.output/server/_ssr/createCsrfMiddleware-jzif2P7h.mjs                2.45 kB │ gzip:   0.86 kB
+2026-12-30T18:53:44.317Z	.output/server/_ssr/shop-types-4-Zhedo0.mjs                          2.51 kB │ gzip:   1.15 kB
+2026-12-30T18:53:44.318Z	.output/server/_ssr/about-CLI3-c72.mjs                               2.59 kB │ gzip:   0.93 kB
+2026-12-30T18:53:44.318Z	.output/server/_ssr/start-KIVI8qEX.mjs                               2.66 kB │ gzip:   1.11 kB
+2026-12-30T18:53:44.318Z	.output/server/_ssr/description-bY7i9boY.mjs                         2.68 kB │ gzip:   1.17 kB
+2026-12-30T18:53:44.318Z	.output/server/_ssr/worker-runtime-9Ta93Wdd.mjs                      2.91 kB │ gzip:   1.20 kB
+2026-12-30T18:53:44.318Z	.output/server/_ssr/server-DFfUyyOm.mjs                              3.00 kB │ gzip:   1.08 kB
+2026-12-30T18:53:44.319Z	.output/server/_ssr/login-BhTdVYDU.mjs                               3.02 kB │ gzip:   0.98 kB
+2026-12-30T18:53:44.319Z	.output/server/_ssr/gtm-Br6rRXBS.mjs                                 3.21 kB │ gzip:   1.33 kB
+2026-12-30T18:53:44.319Z	.output/server/_ssr/tracking.functions-C6_8Mbgn.mjs                  3.58 kB │ gzip:   1.58 kB
+2026-12-30T18:53:44.319Z	.output/server/_ssr/auth-middleware-CGl4UiPf.mjs                     3.60 kB │ gzip:   1.55 kB
+2026-12-30T18:53:44.319Z	.output/server/_ssr/admin-authorization.server-DvlfyfHt.mjs          3.61 kB │ gzip:   1.55 kB
+2026-12-30T18:53:44.319Z	.output/server/_ssr/steadfast.server-B_wbkyik.mjs                    4.14 kB │ gzip:   1.79 kB
+2026-12-30T18:53:44.320Z	.output/server/_ssr/sizes-BDOYUyMc.mjs                               4.59 kB │ gzip:   1.66 kB
+2026-12-30T18:53:44.320Z	.output/server/_ssr/auth.callback-Bw0-gNbZ.mjs                       4.63 kB │ gzip:   1.73 kB
+2026-12-30T18:53:44.320Z	.output/server/_ssr/category-view-CZ6gfR35.mjs                       4.84 kB │ gzip:   1.15 kB
+2026-12-30T18:53:44.320Z	.output/server/_ssr/admin-categories.functions-DXmyhZYX.mjs          5.10 kB │ gzip:   1.88 kB
+2026-12-30T18:53:44.320Z	.output/server/_ssr/attribution-CYHalDlJ.mjs                         5.15 kB │ gzip:   2.23 kB
+2026-12-30T18:53:44.320Z	.output/server/_ssr/pixel-Dy0pbQPD.mjs                               5.25 kB │ gzip:   2.10 kB
+2026-12-30T18:53:44.320Z	.output/server/_ssr/admin.customers-B4gDHf5U.mjs                     5.46 kB │ gzip:   1.70 kB
+2026-12-30T18:53:44.320Z	.output/server/_ssr/tiktok-pixel-CcRnwi2U.mjs                        5.59 kB │ gzip:   2.15 kB
+2026-12-30T18:53:44.321Z	.output/server/_ssr/TrackingParts-Da11-NdT.mjs                       5.65 kB │ gzip:   2.02 kB
+2026-12-30T18:53:44.321Z	.output/server/_ssr/ImageUploader-de67C78Q.mjs                       5.77 kB │ gzip:   2.29 kB
+2026-12-30T18:53:44.322Z	.output/server/_ssr/shop.functions-DfSd-RGw.mjs                      5.91 kB │ gzip:   2.58 kB
+2026-12-30T18:53:44.322Z	.output/server/_ssr/return-policy-yUjmX_BG.mjs                       6.03 kB │ gzip:   1.69 kB
+2026-12-30T18:53:44.322Z	.output/server/_ssr/terms-YsoLrgoS.mjs                               6.06 kB │ gzip:   1.69 kB
+2026-12-30T18:53:44.322Z	.output/server/_ssr/server-tracking.server-BbaILtBA.mjs              6.18 kB │ gzip:   2.57 kB
+2026-12-30T18:53:44.322Z	.output/server/_ssr/admin.settings-DMQxt62k.mjs                      6.49 kB │ gzip:   1.60 kB
+2026-12-30T18:53:44.322Z	.output/server/_ssr/super-admin-sql-B95sjB0b.mjs                     6.64 kB │ gzip:   1.81 kB
+2026-12-30T18:53:44.325Z	.output/server/_ssr/shop.server-CC8jilmZ.mjs                         6.67 kB │ gzip:   2.76 kB
+2026-12-30T18:53:44.325Z	.output/server/_ssr/privacy-7BljTPl0.mjs                             6.73 kB │ gzip:   1.83 kB
+2026-12-30T18:53:44.326Z	.output/server/_ssr/order-source-CoW5vS4v.mjs                        6.86 kB │ gzip:   2.66 kB
+2026-12-30T18:53:44.326Z	.output/server/_ssr/admin.banners-jb3va0lv.mjs                       7.26 kB │ gzip:   2.05 kB
+2026-12-30T18:53:44.326Z	.output/server/_ssr/contact-7Den_6bm.mjs                             7.40 kB │ gzip:   1.50 kB
+2026-12-30T18:53:44.326Z	.output/server/_ssr/admin.inventory-CGqd0enm.mjs                     7.74 kB │ gzip:   2.16 kB
+2026-12-30T18:53:44.326Z	.output/server/__23tanstack-start-server-fn-resolver-BAuhinv7.mjs    7.96 kB │ gzip:   2.31 kB
+2026-12-30T18:53:44.326Z	.output/server/_ssr/SourceBadge-DYIzRNdZ.mjs                         8.20 kB │ gzip:   3.14 kB
+2026-12-30T18:53:44.326Z	.output/server/_ssr/admin.products.index-CQ_Qckbz.mjs                8.67 kB │ gzip:   2.38 kB
+2026-12-30T18:53:44.326Z	.output/server/_ssr/admin.functions-CiucLyXz.mjs                     8.86 kB │ gzip:   2.98 kB
+2026-12-30T18:53:44.326Z	.output/server/_ssr/courier.functions-BkRG4rHD.mjs                   9.18 kB │ gzip:   2.90 kB
+2026-12-30T18:53:44.326Z	.output/server/_ssr/admin.coupons-B5VWolxH.mjs                       9.32 kB │ gzip:   2.22 kB
+2026-12-30T18:53:44.326Z	.output/server/_ssr/createServerFn-CIHAFgYl.mjs                      9.39 kB │ gzip:   2.99 kB
+2026-12-30T18:53:44.327Z	.output/server/_ssr/admin.users-ChrGTM3_.mjs                         9.84 kB │ gzip:   2.40 kB
+2026-12-30T18:53:44.327Z	.output/server/_ssr/ProductCard-Dw1tMUYu.mjs                        10.49 kB │ gzip:   3.02 kB
+2026-12-30T18:53:44.327Z	.output/server/_ssr/category._slug-ESA-whgZ.mjs                     10.87 kB │ gzip:   3.18 kB
+2026-12-30T18:53:44.327Z	.output/server/_ssr/admin.reports-SCLb_Q2B.mjs                      10.87 kB │ gzip:   3.11 kB
+2026-12-30T18:53:44.327Z	.output/server/_tanstack-start-manifest_v-sPZCesAe.mjs              10.90 kB │ gzip:   2.11 kB
+2026-12-30T18:53:44.327Z	.output/server/_ssr/admin.facebook-pixel-mA0tA89v.mjs               10.96 kB │ gzip:   3.29 kB
+2026-12-30T18:53:44.327Z	.output/server/_ssr/cart-DJ-EHIJa.mjs                               11.15 kB │ gzip:   2.39 kB
+2026-12-30T18:53:44.327Z	.output/server/_ssr/admin.content-eCKPQeKc.mjs                      11.48 kB │ gzip:   2.60 kB
+2026-12-30T18:53:44.327Z	.output/server/_ssr/routes-Aj7irh1n.mjs                             11.94 kB │ gzip:   3.21 kB
+2026-12-30T18:53:44.327Z	.output/server/_libs/tanstack__history.mjs                          12.09 kB │ gzip:   3.48 kB
+2026-12-30T18:53:44.328Z	.output/server/_ssr/sitemap-D33pZwOd.mjs                            12.14 kB │ gzip:   4.25 kB
+2026-12-30T18:53:44.328Z	.output/server/_libs/supabase__functions-js.mjs                     12.49 kB │ gzip:   3.44 kB
+2026-12-30T18:53:44.328Z	.output/server/_ssr/admin.gtm-DDozhgg9.mjs                          12.56 kB │ gzip:   3.58 kB
+2026-12-30T18:53:44.328Z	.output/server/_ssr/admin.tiktok-pixel-BED8H2kR.mjs                 12.82 kB │ gzip:   3.72 kB
+2026-12-30T18:53:44.328Z	.output/server/_ssr/InvoiceDocument-BJoO400W.mjs                    13.40 kB │ gzip:   2.88 kB
+2026-12-30T18:53:44.328Z	.output/server/_ssr/thank-you-BayUzx5b.mjs                          13.59 kB │ gzip:   3.36 kB
+2026-12-30T18:53:44.328Z	.output/server/_ssr/shop-CzQsMnZ9.mjs                               13.97 kB │ gzip:   3.51 kB
+2026-12-30T18:53:44.328Z	.output/server/_ssr/admin-Ruh7jrIg.mjs                              16.33 kB │ gzip:   4.40 kB
+2026-12-30T18:53:44.328Z	.output/server/_ssr/admin.index-DdN8V6oG.mjs                        16.41 kB │ gzip:   3.44 kB
+2026-12-30T18:53:44.328Z	.output/server/_ssr/admin.categories-BSyWSveB.mjs                   16.65 kB │ gzip:   4.47 kB
+2026-12-30T18:53:44.328Z	.output/server/_ssr/admin.products._id-Ztp5syrI.mjs                 17.32 kB │ gzip:   4.22 kB
+2026-12-30T18:53:44.329Z	.output/server/_ssr/shop.functions-skIhzWgx.mjs                     21.77 kB │ gzip:   6.78 kB
+2026-12-30T18:53:44.329Z	.output/server/_ssr/checkout-BDgfkHrV.mjs                           21.92 kB │ gzip:   4.95 kB
+2026-12-30T18:53:44.329Z	.output/server/_ssr/admin.orders._id-Cq325SSu.mjs                   22.77 kB │ gzip:   4.76 kB
+2026-12-30T18:53:44.329Z	.output/server/_ssr/admin.orders.index-CiOVbnmf.mjs                 24.02 kB │ gzip:   5.96 kB
+2026-12-30T18:53:44.329Z	.output/server/_libs/react+tanstack__react-query.mjs                24.16 kB │ gzip:   6.14 kB
+2026-12-30T18:53:44.329Z	.output/server/_ssr/product._slug-mhUjZn5U.mjs                      24.47 kB │ gzip:   5.25 kB
+2026-12-30T18:53:44.329Z	.output/server/_ssr/ssr.mjs                                         24.48 kB │ gzip:   8.44 kB
+2026-12-30T18:53:44.329Z	.output/server/_libs/h3+rou3+srvx.mjs                               26.54 kB │ gzip:   6.97 kB
+2026-12-30T18:53:44.329Z	.output/server/_ssr/Footer-BRQIY_PV.mjs                             26.73 kB │ gzip:   4.60 kB
+2026-12-30T18:53:44.329Z	.output/server/_ssr/admin.functions-Dk6z2VMr.mjs                    27.25 kB │ gzip:   6.32 kB
+2026-12-30T18:53:44.330Z	.output/server/index.mjs                                            30.65 kB │ gzip:   8.08 kB
+2026-12-30T18:53:44.330Z	.output/server/_libs/lucide-react.mjs                               33.65 kB │ gzip:   6.71 kB
+2026-12-30T18:53:44.330Z	.output/server/_libs/supabase__supabase-js.mjs                      36.30 kB │ gzip:  10.75 kB
+2026-12-30T18:53:44.330Z	.output/server/_libs/h3-v2+rou3+srvx.mjs                            41.63 kB │ gzip:  11.25 kB
+2026-12-30T18:53:44.330Z	.output/server/_ssr/router-BhEWMAdv.mjs                             45.61 kB │ gzip:  11.85 kB
+2026-12-30T18:53:44.330Z	.output/server/_ssr/server-D0PX4cjq.mjs                             49.73 kB │ gzip:  13.02 kB
+2026-12-30T18:53:44.330Z	.output/server/_libs/supabase__phoenix.mjs                          50.54 kB │ gzip:  12.76 kB
+2026-12-30T18:53:44.330Z	.output/server/_ssr/i18n-Ccr4EV_j.mjs                               60.05 kB │ gzip:  12.07 kB
+2026-12-30T18:53:44.330Z	.output/server/_libs/tanstack__query-core.mjs                       66.02 kB │ gzip:  13.95 kB
+2026-12-30T18:53:44.330Z	.output/server/_libs/supabase__realtime-js.mjs                      78.23 kB │ gzip:  20.01 kB
+2026-12-30T18:53:44.330Z	.output/server/_libs/@tanstack/router-core+[...].mjs                80.13 kB │ gzip:  20.12 kB
+2026-12-30T18:53:44.330Z	.output/server/_libs/supabase__postgrest-js.mjs                    105.41 kB │ gzip:  21.66 kB
+2026-12-30T18:53:44.330Z	.output/server/_libs/@supabase/storage-js+[...].mjs                119.46 kB │ gzip:  22.32 kB
+2026-12-30T18:53:44.330Z	.output/server/_libs/zod.mjs                                       130.25 kB │ gzip:  25.31 kB
+2026-12-30T18:53:44.330Z	.output/server/_libs/supabase__auth-js.mjs                         312.30 kB │ gzip:  63.63 kB
+2026-12-30T18:53:44.330Z	.output/server/_ssr/products-BcY-lmeU.mjs                          330.94 kB │ gzip:  21.56 kB
+2026-12-30T18:53:44.330Z	.output/server/_libs/@tanstack/react-router+[...].mjs              672.25 kB │ gzip: 140.78 kB
+2026-12-30T18:53:44.330Z	
+2026-12-30T18:53:44.331Z	✓ built in 1.31s
+2026-12-30T18:53:44.331Z	[info] Generated .output/nitro.json
+2026-12-30T18:53:44.331Z	[success] [nitro] You can preview this build using `npx vite preview`
+2026-12-30T18:53:44.466Z	Success: Build command completed
+2026-12-30T18:53:44.574Z	Executing user deploy command: npx wrangler deploy
+2026-12-30T18:53:46.809Z	
+2026-12-30T18:53:46.809Z	 ⛅️ wrangler 4.115.0
+2026-12-30T18:53:46.810Z	────────────────────
+2026-12-30T18:53:46.878Z	
+2026-12-30T18:53:46.878Z	Cloudflare collects anonymous telemetry about your usage of Wrangler. Learn more at https://github.com/cloudflare/workers-sdk/tree/main/packages/wrangler/telemetry.md
+2026-12-30T18:53:46.879Z	
+2026-12-30T18:53:46.963Z	✘ [ERROR] Missing entry-point to Worker script or to assets directory
+2026-12-30T18:53:46.963Z	
+2026-12-30T18:53:46.964Z	  
+2026-12-30T18:53:46.964Z	  If there is code to deploy, you can either:
+2026-12-30T18:53:46.964Z	  - Specify an entry-point to your Worker script via the command line (ex: `npx wrangler deploy src/index.ts`)
+2026-12-30T18:53:46.964Z	  - Or add the following to your "wrangler.toml" file:
+2026-12-30T18:53:46.964Z	  
+2026-12-30T18:53:46.964Z	  ```
+2026-12-30T18:53:46.964Z	  main = "src/index.ts"
+2026-12-30T18:53:46.964Z	  
+2026-12-30T18:53:46.965Z	  ```
+2026-12-30T18:53:46.965Z	  
+2026-12-30T18:53:46.965Z	  
+2026-12-30T18:53:46.965Z	  If are uploading a directory of assets, you can either:
+2026-12-30T18:53:46.965Z	  - Specify the path to the directory of assets via the command line: (ex: `npx wrangler deploy --assets=./dist`)
+2026-12-30T18:53:46.965Z	  - Or add the following to your "wrangler.toml" file:
+2026-12-30T18:53:46.965Z	  
+2026-12-30T18:53:46.965Z	  ```
+2026-12-30T18:53:46.965Z	  [assets]
+2026-12-30T18:53:46.966Z	  directory = "./dist"
+2026-12-30T18:53:46.966Z	  
+2026-12-30T18:53:46.966Z	  ```
+2026-12-30T18:53:46.966Z	  
+2026-12-30T18:53:46.966Z	
+2026-12-30T18:53:46.966Z	
+2026-12-30T18:53:47.080Z	🪵  Logs were written to "/opt/buildhome/.config/.wrangler/logs/wrangler-2026-12-30_18-53-46_246.log"
+2026-12-30T18:53:47.278Z	Failed: error occurred while running deploy command
